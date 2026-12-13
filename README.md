@@ -11,6 +11,7 @@ Personal academic website, served by GitHub Pages from the `docs/` folder.
 | Header, footer, `<head>` | `src/layout.html` |
 | Nav items, old-URL redirects | `build.py` (`NAV`, `REDIRECTS`) |
 | Styles, images, PDFs, CNAME | `static/` |
+| AI-tool summary (`/llms.txt`) | `src/llms.txt` — the article list and `/llms-full.txt` are generated |
 
 Each source file starts with a JSON metadata comment (`title`, `path`, `description`; posts also need `date`, and can set `authors`).
 

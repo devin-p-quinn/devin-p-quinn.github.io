@@ -72,6 +72,47 @@ def fmt_date(iso):
     return datetime.date.fromisoformat(iso).strftime("%B %-d, %Y")
 
 
+def html_to_text(body):
+    """Rough HTML -> Markdown-ish plain text, for llms-full.txt."""
+    t = re.sub(r"<(script|style|svg|button)\b.*?</\1>", "", body, flags=re.S | re.I)
+    t = re.sub(r'<p class="(?:no-print|print-only)".*?</p>', "", t, flags=re.S)
+    t = re.sub(r"<img[^>]*>|<figure>|</figure>", "", t)
+    t = re.sub(r"<figcaption>(.*?)</figcaption>", r"\n(Figure: \1)\n", t, flags=re.S)
+    t = re.sub(r"<pre><code>(.*?)</code></pre>", lambda m: "\n```\n" + m.group(1) + "\n```\n", t, flags=re.S)
+    for n in range(1, 5):
+        t = re.sub(rf"<h{n}[^>]*>(.*?)</h{n}>", lambda m, n=n: "\n\n" + "#" * (n + 1) + " " + m.group(1) + "\n", t, flags=re.S)
+    t = re.sub(r'<a [^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', r"[\2](\1)", t, flags=re.S)
+    t = re.sub(r'<a [^>]*href="(/[^"]*)"[^>]*>(.*?)</a>', lambda m: f"[{m.group(2)}]({SITE_URL}{m.group(1)})", t, flags=re.S)
+    t = re.sub(r"<li[^>]*>", "\n- ", t)
+    t = re.sub(r"<(?:strong|b)>(.*?)</(?:strong|b)>", r"**\1**", t, flags=re.S)
+    t = re.sub(r"<(?:em|i)>(.*?)</(?:em|i)>", r"*\1*", t, flags=re.S)
+    t = re.sub(r"</(?:p|div|ul|ol|dl|section|header|article|dd)>|<br\s*/?>", "\n", t)
+    t = re.sub(r"<dt>(.*?)</dt>", r"\n**\1**: ", t, flags=re.S)
+    t = re.sub(r"<span class=\"when\">(.*?)</span>", r" (\1)", t, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = html.unescape(t)
+    t = re.sub(r"[ \t]+", " ", t)
+    t = re.sub(r" *\n *", "\n", t)
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
+def write_llms_files(pages, posts):
+    """llms.txt (index for AI tools, see llmstxt.org) and llms-full.txt (all content)."""
+    articles = "\n".join(f'- [{m["title"]}]({SITE_URL}{m["path"]}): {m.get("description", "")}' for m, _ in posts)
+    index = (SRC / "llms.txt").read_text().replace("{{site}}", SITE_URL).replace("{{articles}}", articles)
+    (OUT / "llms.txt").write_text(index)
+
+    order = ["/", "/research/", "/publications/", "/cv/", "/resume/"]
+    parts = [index, "\n\n---\n\n# Full site content\n"]
+    for path in order:
+        meta, body = pages[path]
+        parts.append(f"\n\n---\n\n# {meta['title']}\nSource: {SITE_URL}{path}\n\n{html_to_text(body)}\n")
+    for m, body in posts:
+        by = f"\nAuthors: {m['authors']}" if m.get("authors") else ""
+        parts.append(f"\n\n---\n\n# {m['title']}\nSource: {SITE_URL}{m['path']}\nPublished: {m['date']}{by}\n\n{html_to_text(body)}\n")
+    (OUT / "llms-full.txt").write_text("".join(parts))
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -81,7 +122,7 @@ def build():
     posts = []
     for f in sorted((SRC / "posts").glob("*.html")):
         meta, body = read_page(f)
-        posts.append(meta)
+        posts.append((meta, body))
         authors = f'<span> · {html.escape(meta["authors"])}</span>' if meta.get("authors") else ""
         page = f"""<a class="backlink" href="/articles/">&larr; All articles</a>
 <header class="article-head">
@@ -92,7 +133,7 @@ def build():
 {body}
 </article>"""
         write(meta["path"], render(meta, page, meta["path"]))
-    posts.sort(key=lambda m: m["date"], reverse=True)
+    posts.sort(key=lambda p: p[0]["date"], reverse=True)
 
     note_items = "\n".join(
         f'<li><a class="thumb" href="{m["path"]}" tabindex="-1" aria-hidden="true">'
@@ -100,13 +141,17 @@ def build():
         f'<time datetime="{m["date"]}">{fmt_date(m["date"])}'
         f'{" · " + html.escape(m["context"]) if m.get("context") else ""}</time>'
         f'<a class="t" href="{m["path"]}">{html.escape(m["title"])}</a>'
-        f'<p>{html.escape(m.get("description", ""))}</p></div></li>' for m in posts)
+        f'<p>{html.escape(m.get("description", ""))}</p></div></li>' for m, _ in posts)
 
     # Pages
+    pages = {}
     for f in sorted((SRC / "pages").glob("*.html")):
         meta, body = read_page(f)
         body = body.replace("{{notes_list}}", note_items)
+        pages[meta["path"]] = (meta, body)
         write(meta["path"], render(meta, body, meta["path"]))
+
+    write_llms_files(pages, posts)
 
     # Redirect stubs for old WordPress URLs
     for old, new in REDIRECTS.items():
@@ -123,7 +168,7 @@ def build():
         "/404"))
 
     # sitemap.xml + robots.txt
-    urls = [p for p, _ in NAV] + [m["path"] for m in posts]
+    urls = [p for p, _ in NAV] + [m["path"] for m, _ in posts]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in urls) + "</urlset>\n")

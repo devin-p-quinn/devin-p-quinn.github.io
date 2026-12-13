@@ -1,0 +1,39 @@
+# Devin Quinn
+
+> Devin Quinn is an Active Duty U.S. Army officer (Major) and applied AI/ML and NLP researcher. His work sits at the intersection of natural-language processing, software-defined radio (SDR), and information operations: he builds automated pipelines that ingest, analyze, and secure the information environment. He holds an M.S. in Computer Science from Northeastern University and was an AI/ML research intern at MIT Lincoln Laboratory.
+
+Key facts:
+
+- **Current role:** Major, U.S. Army (Engineer and Psychological Operations Officer), May 2012–present; 14 years of leadership in training and combat at the detachment, platoon, and company levels.
+- **Previous role:** Chief Data and Research Officer, Altalytics (Jun 2025–Jun 2026). Architected a multi-platform ETL pipeline and re-engineered a causal-inference workflow from about two weeks of compute to 45 minutes.
+- **Previous role:** AI/ML Research Intern, MIT Lincoln Laboratory (Feb–Dec 2024). Researched transformer NLP and causal inference for mapping social-influence networks across platforms, processing millions of social-media posts with Python, PyTorch, and TensorFlow.
+- **Research interests:** natural-language processing, causal inference, social-network and graph analysis, computational social science, influence and disinformation analysis, cognitive security, RF signal processing, edge computing, data engineering, human–AI teaming.
+- **Flagship project:** ARGUS (Automated Radio Geolocation Understanding System), an edge-deployable system using a Raspberry Pi and SDR for commercial-radio collection, deep-neural-network signal classification, transcription, machine translation, and geolocation.
+- **Education:** M.S. Computer Science, Northeastern University (2023); M.P.S. Homeland Security—Counterterrorism, Pennsylvania State University (2020); B.A. Economics, Dickinson College (2012).
+- **Research partners:** MIT Lincoln Laboratory, Norwich University Applied Research Institute, UNC Charlotte, SOFWERX, U.S. Army DEVCOM.
+- **Skills:** Python, C/C++, Java, SQL, PyTorch, TensorFlow, transformer NLP, causal inference, ETL architecture, Linux, AWS, Google Cloud, software-defined radio.
+- **Languages:** English (native), Arabic (elementary).
+- **Contact:** via [LinkedIn](https://www.linkedin.com/in/devin-philip-quinn/). Code is on [GitHub](https://github.com/devin-p-quinn).
+
+Views expressed on this site are his own and do not represent the U.S. Army or Department of Defense.
+
+## Pages
+
+- [Home](https://www.devin-quinn.com/): Bio, research interests, news, and selected research
+- [Research](https://www.devin-quinn.com/research/): ARGUS, social-influence and causal-inference research, and Telegram ecosystem and cognitive-security research
+- [Publications](https://www.devin-quinn.com/publications/): Manuscripts, articles, theses, and reports
+- [CV](https://www.devin-quinn.com/cv/): Full curriculum vitae, including appointments, projects, publications, honors, and skills
+- [Resume](https://www.devin-quinn.com/resume/): Concise resume
+- [Full text](https://www.devin-quinn.com/llms-full.txt): The full text of every page and article in one file
+
+## Articles
+
+- [Use an SDR to Record Local FM Radio Broadcasts](https://www.devin-quinn.com/2023/11/13/use-an-sdr-to-record-local-fm-radio-broadcasts/): Understanding the local information environment is critical to understanding how disinformation is spread. It parts of the world, FM radio is the most popular medium for mass communication. Radio programs and…
+- [Use OpenAI Whisper to Transcribe Disinformation Videos for Text Analysis](https://www.devin-quinn.com/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/): Videos uploaded to the internet are often the preferred medium of choice for the dissemination of disinformation. However, analyzing videos can be tricky as they are a multi-modal medium combining audio and visuals…
+- [Identifying Key Themes and Messages with KeyBERT](https://www.devin-quinn.com/2023/11/09/identifying-key-themes-and-messages-with-keybert/): Identifying adversarial key themes and messages is an important step in analyzing online disinformation campaigns. Using AI can help automate the process of detecting novel key themes and messages. That is where KeyBERT…
+- [Solving Wordle Using Monte-Carlo Tree Search, Reinforcement Learning, and a Custom AI Algorithm](https://www.devin-quinn.com/2023/10/08/solving-wordle-using-monte-carlo-tree-search-reinforcement/): Comparing Monte-Carlo Tree Search, Q-learning, and a custom heuristic for solving Wordle; Q-learning solved 84% of puzzles in an average of 4.9 guesses.
+
+## Optional
+
+- [GitHub](https://github.com/devin-p-quinn): Source code for projects
+- [LinkedIn](https://www.linkedin.com/in/devin-philip-quinn/): Professional profile

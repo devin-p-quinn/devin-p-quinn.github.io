@@ -1,0 +1,917 @@
+# Devin Quinn
+
+> Devin Quinn is an Active Duty U.S. Army officer (Major) and applied AI/ML and NLP researcher. His work sits at the intersection of natural-language processing, software-defined radio (SDR), and information operations: he builds automated pipelines that ingest, analyze, and secure the information environment. He holds an M.S. in Computer Science from Northeastern University and was an AI/ML research intern at MIT Lincoln Laboratory.
+
+Key facts:
+
+- **Current role:** Major, U.S. Army (Engineer and Psychological Operations Officer), May 2012–present; 14 years of leadership in training and combat at the detachment, platoon, and company levels.
+- **Previous role:** Chief Data and Research Officer, Altalytics (Jun 2025–Jun 2026). Architected a multi-platform ETL pipeline and re-engineered a causal-inference workflow from about two weeks of compute to 45 minutes.
+- **Previous role:** AI/ML Research Intern, MIT Lincoln Laboratory (Feb–Dec 2024). Researched transformer NLP and causal inference for mapping social-influence networks across platforms, processing millions of social-media posts with Python, PyTorch, and TensorFlow.
+- **Research interests:** natural-language processing, causal inference, social-network and graph analysis, computational social science, influence and disinformation analysis, cognitive security, RF signal processing, edge computing, data engineering, human–AI teaming.
+- **Flagship project:** ARGUS (Automated Radio Geolocation Understanding System), an edge-deployable system using a Raspberry Pi and SDR for commercial-radio collection, deep-neural-network signal classification, transcription, machine translation, and geolocation.
+- **Education:** M.S. Computer Science, Northeastern University (2023); M.P.S. Homeland Security—Counterterrorism, Pennsylvania State University (2020); B.A. Economics, Dickinson College (2012).
+- **Research partners:** MIT Lincoln Laboratory, Norwich University Applied Research Institute, UNC Charlotte, SOFWERX, U.S. Army DEVCOM.
+- **Skills:** Python, C/C++, Java, SQL, PyTorch, TensorFlow, transformer NLP, causal inference, ETL architecture, Linux, AWS, Google Cloud, software-defined radio.
+- **Languages:** English (native), Arabic (elementary).
+- **Contact:** via [LinkedIn](https://www.linkedin.com/in/devin-philip-quinn/). Code is on [GitHub](https://github.com/devin-p-quinn).
+
+Views expressed on this site are his own and do not represent the U.S. Army or Department of Defense.
+
+## Pages
+
+- [Home](https://www.devin-quinn.com/): Bio, research interests, news, and selected research
+- [Research](https://www.devin-quinn.com/research/): ARGUS, social-influence and causal-inference research, and Telegram ecosystem and cognitive-security research
+- [Publications](https://www.devin-quinn.com/publications/): Manuscripts, articles, theses, and reports
+- [CV](https://www.devin-quinn.com/cv/): Full curriculum vitae, including appointments, projects, publications, honors, and skills
+- [Resume](https://www.devin-quinn.com/resume/): Concise resume
+- [Full text](https://www.devin-quinn.com/llms-full.txt): The full text of every page and article in one file
+
+## Articles
+
+- [Use an SDR to Record Local FM Radio Broadcasts](https://www.devin-quinn.com/2023/11/13/use-an-sdr-to-record-local-fm-radio-broadcasts/): Understanding the local information environment is critical to understanding how disinformation is spread. It parts of the world, FM radio is the most popular medium for mass communication. Radio programs and…
+- [Use OpenAI Whisper to Transcribe Disinformation Videos for Text Analysis](https://www.devin-quinn.com/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/): Videos uploaded to the internet are often the preferred medium of choice for the dissemination of disinformation. However, analyzing videos can be tricky as they are a multi-modal medium combining audio and visuals…
+- [Identifying Key Themes and Messages with KeyBERT](https://www.devin-quinn.com/2023/11/09/identifying-key-themes-and-messages-with-keybert/): Identifying adversarial key themes and messages is an important step in analyzing online disinformation campaigns. Using AI can help automate the process of detecting novel key themes and messages. That is where KeyBERT…
+- [Solving Wordle Using Monte-Carlo Tree Search, Reinforcement Learning, and a Custom AI Algorithm](https://www.devin-quinn.com/2023/10/08/solving-wordle-using-monte-carlo-tree-search-reinforcement/): Comparing Monte-Carlo Tree Search, Q-learning, and a custom heuristic for solving Wordle; Q-learning solved 84% of puzzles in an average of 4.9 guesses.
+
+## Optional
+
+- [GitHub](https://github.com/devin-p-quinn): Source code for projects
+- [LinkedIn](https://www.linkedin.com/in/devin-philip-quinn/): Professional profile
+
+
+---
+
+# Full site content
+
+
+---
+
+# Home
+Source: https://www.devin-quinn.com/
+
+## Devin Quinn
+
+Active Duty Army Officer · NLP & AI/ML Researcher
+
+I am an Active Duty Army Officer and NLP Researcher with 14 years of battle-proven tactical leadership and advanced technical training.
+
+Specializing in the intersection of Natural Language Processing (NLP), Software Defined Radio (SDR), and Information Operations, I build automated pipelines to ingest, analyze, and secure the information environment. Having commanded and led teams at every company level, I bridge the gap between complex machine learning architectures and mission-critical operations.
+
+Explore my [research](https://www.devin-quinn.com/research/) and [portfolio of open-source intelligence and AI projects](https://www.devin-quinn.com/articles/), and [contact me](https://www.linkedin.com/in/devin-philip-quinn/) to discuss how my unique blend of leadership and technical expertise can advance your mission.
+
+- [CV](https://www.devin-quinn.com/cv/)
+
+- [Resume](https://www.devin-quinn.com/resume/)
+
+- [GitHub](https://github.com/devin-p-quinn)
+
+- [LinkedIn](https://www.linkedin.com/in/devin-philip-quinn/)
+
+### Research interests
+
+- Natural-language processing
+
+- Causal inference
+
+- Social-network & graph analysis
+
+- Computational social science
+
+- Influence & disinformation analysis
+
+- Cognitive security
+
+- RF signal processing
+
+- Edge computing
+
+- Data engineering & ETL
+
+- Human–AI teaming
+
+### News
+
+- 2026 Co-authored manuscript on polarization and AI-driven analysis of Telegram ecosystems submitted to *The Cyber Defense Review*.
+
+- 2026 Preparing a technical paper on [ARGUS](https://www.devin-quinn.com/research/#argus), an edge-deployable system for classifying, transcribing, and geolocating commercial radio.
+
+- Jun 2025 Joined Altalytics as Chief Data and Research Officer.
+
+- Feb 2024 Began an AI/ML research internship at MIT Lincoln Laboratory on cross-platform social-influence mapping.
+
+- Dec 2023 Completed an M.S. in Computer Science at Northeastern University.
+
+### Selected research
+
+#### [ARGUS: Automated Radio Geolocation Understanding System](https://www.devin-quinn.com/research/#argus)
+
+Research lead · 2024–present
+
+Software-defined-radio collection with deep-neural-network signal classification, transcription, machine translation, and geolocation on a Raspberry Pi edge device.
+
+#### [Social influence & causal inference](https://www.devin-quinn.com/research/#influence)
+
+MIT Lincoln Laboratory, Altalytics · 2024–2026
+
+Transformer NLP and causal-inference methods for mapping cross-platform influence networks across millions of social-media posts.
+
+#### [Telegram ecosystems & cognitive security](https://www.devin-quinn.com/research/#telegram)
+
+Co-author · 2026
+
+Network science and community detection to study polarization, broker networks, and narrative amplification in Telegram ecosystems.
+
+
+---
+
+# Research
+Source: https://www.devin-quinn.com/research/
+
+## Research
+
+My work applies machine learning to the information environment: building data pipelines and models that turn large, messy, multi-modal streams into evidence that decision-makers can use.
+
+### Current & recent projects
+
+### ARGUS: Automated Radio Geolocation Understanding System Ongoing
+
+Research lead and developer · 2024–present
+
+ARGUS is an AI-enabled capability for collecting, classifying, transcribing, translating, analyzing, and geolocating commercial radio broadcasts, built to run on low-cost hardware in constrained environments.
+
+- Developed a deep-neural-network approach to commercial-radio signal classification and broadcast analysis.
+
+- Integrated speech transcription and machine translation outputs into a SQL database for structured retrieval and analysis.
+
+- Built a Raspberry Pi and software-defined-radio (SDR) collection device and trained 25 users to field it.
+
+- Extending the pipeline with SDR recordings and Radio Data System (RDS) metadata to collect and label training data automatically.
+
+- Developing an edge-compute Raspberry Pi implementation for portable collection and geolocation.
+
+The project began as the Commercial Radio Analysis Machine (CRAM) with researchers from the Norwich University Applied Research Institute. A technical paper on its architecture, data methodology, model development, and edge implementation is in preparation. Background: [recording FM broadcasts with an SDR](https://www.devin-quinn.com/2023/11/13/use-an-sdr-to-record-local-fm-radio-broadcasts/).
+
+### Social influence & causal inference
+
+MIT Lincoln Laboratory · Altalytics · 2024–2026
+
+This work maps how influence and information flow across social-media platforms by combining transformer-based NLP, causal-inference methods, and social-network analysis.
+
+- Built scalable data-acquisition and processing workflows in Python, PyTorch, and TensorFlow for millions of social-media posts.
+
+- Architected an end-to-end, multi-platform ETL pipeline covering acquisition, transformation, quality control, storage, and analysis.
+
+- Re-engineered a causal-inference workflow, cutting end-to-end compute time from about two weeks to 45 minutes and enabling rapid iteration.
+
+- Briefed methods and findings to the Commanding General and Command Sergeant Major of U.S. Army Special Operations Command.
+
+### Telegram ecosystems & cognitive security
+
+Co-author · 2026 · [Manuscript under review](https://www.devin-quinn.com/publications/)
+
+This project applies network science and community detection to Telegram, studying ecosystem polarization, narrative amplification, broker networks, and how information moves between communities. It connects these findings to influence-network mapping, early warning of narrative escalation, and cognitive security.
+
+### Project articles
+
+Detailed write-ups of earlier projects (KeyBERT theme detection, reinforcement learning for Wordle, Whisper transcription pipelines, and SDR broadcast collection) are on the [Articles](https://www.devin-quinn.com/articles/) page. Code is on [GitHub](https://github.com/devin-p-quinn).
+
+### Collaborators & partners
+
+MIT Lincoln Laboratory · Norwich University Applied Research Institute · University of North Carolina at Charlotte · SOFWERX · U.S. Army Combat Capabilities Development Command (DEVCOM)
+
+
+---
+
+# Publications
+Source: https://www.devin-quinn.com/publications/
+
+## Publications
+
+### Manuscripts under review
+
+-
+Polarization, Cognitive Security, and AI-Driven Analysis of Telegram Ecosystems: Implications for Strategic Competition and Military Information Support Operations
+D. Quinn , et al.
+Submitted to The Cyber Defense Review, 2026
+
+### In preparation
+
+-
+ARGUS: An Edge-Deployable System for Commercial-Radio Classification, Transcription, and Geolocation
+D. Quinn
+Technical paper, 2026
+
+### Articles
+
+-
+Countering Extremism Online: Lessons Learned for U.S. Strategic Counter-ISIS Radicalization Programs
+D. Quinn
+Special Warfare Journal, 2020
+[PDF](https://www.devin-quinn.com/assets/pdf/quinn-2020-countering-extremism-online.pdf)
+
+### Theses & reports
+
+-
+Solving Wordle Using Monte-Carlo Tree Search, Reinforcement Learning, and a Custom AI Algorithm
+A. Pates, D. Quinn
+Course project report, Northeastern University, 2023
+[HTML](https://www.devin-quinn.com/2023/10/08/solving-wordle-using-monte-carlo-tree-search-reinforcement/)[Code](https://github.com/devin-p-quinn/wordle_solver)
+
+-
+Cyber-Terrorism: A Threat-Based Analysis
+D. Quinn
+Master’s capstone, Pennsylvania State University, 2020
+
+-
+Department of Defense Investment in Sustainable Energy Technologies
+D. Quinn
+Honors thesis, Dickinson College, 2012
+
+
+---
+
+# Curriculum Vitae
+Source: https://www.devin-quinn.com/cv/
+
+## Devin Quinn
+
+Applied AI/ML Researcher · Data & Research Leader
+
+### Profile
+
+Applied researcher and data leader working in machine learning, natural-language processing, causal inference, computational social science, radio-signal analysis, and data engineering. Combines hands-on technical development with 14 years of U.S. Army leadership. Research interests include AI-enabled sense-making, influence and disinformation analysis, cognitive security, edge computing, and the responsible integration of emerging technology into operations.
+
+### Education
+
+#### M.S., Computer Science
+(2023) Khoury College of Computer Sciences, Northeastern University
+
+#### M.P.S., Homeland Security — Counterterrorism
+(2020) The Pennsylvania State University
+
+#### B.A., Economics
+(2012) Dickinson College · Honors thesis
+
+### Research & professional appointments
+
+#### Chief Data and Research Officer
+(Jun 2025 – Jun 2026)
+Altalytics
+
+- Set organizational data and research priorities across technical, contractor, and intern teams.
+
+- Architected and implemented an end-to-end ETL pipeline for multi-platform data acquisition, transformation, quality control, storage, and analysis.
+
+- Re-engineered a causal-inference workflow, reducing end-to-end compute time from about two weeks to 45 minutes.
+
+- Supervised contractors building data-acquisition tools; led interns adding multi-platform social-media acquisition features.
+
+- Conducted technical interviews and advised leadership during the Chief Technology Officer search.
+
+#### AI/ML Research Intern
+(Feb 2024 – Dec 2024)
+MIT Lincoln Laboratory
+
+- Researched transformer-based NLP and causal-inference methods for mapping social-influence networks across platforms.
+
+- Developed Python, PyTorch, and TensorFlow workflows to process millions of social-media posts.
+
+- Presented methods, findings, and operational implications to the USASOC Commanding General and Command Sergeant Major.
+
+- Mentored SOCOM Ignite cadet interns building a transformer-based speech-to-text translation application.
+
+#### Major · Engineer and Psychological Operations Officer
+(May 2012 – Present)
+U.S. Army
+
+- Led soldiers and organizations in training and combat at the detachment, platoon, and company levels.
+
+- Developed subordinate leaders while managing complex missions and high-value government equipment.
+
+- Briefed senior leaders, including general officers, on operational, technical, and research matters.
+
+Selected technical and innovation assignments
+
+- **Head of Innovation and Future Operations Officer**, 4th Psychological Operations Group: advised on AI, digital innovation, synthetic training, and technology adoption. Built research partnerships with MIT Lincoln Laboratory, SOFWERX, DEVCOM, UNC Charlotte, and Norwich University, and designed forums connecting researchers with operators.
+
+- **Officer in Charge, Operational Skills Detachment**, 8th Psychological Operations Group: led training, research, development, and fielding of radio-signal processing, robotics, social-media analysis, and drone technologies.
+
+- **AI and Psychological Operations Adviser** to the 1st Special Forces Command Chief Technology Officer: advised on emerging technologies relevant to PSYOP forces.
+
+### Research projects
+
+#### ARGUS: Automated Radio Geolocation Understanding System
+(2024 – Present)
+Research lead and developer
+
+- Deep-neural-network commercial-radio signal classification with transcription and machine translation into a SQL database.
+
+- Raspberry Pi/SDR collection device fielded to 25 trained users; RDS-based automated labeling; edge-compute geolocation in progress.
+
+#### Social influence and causal-inference research
+(2024 – 2026)
+MIT Lincoln Laboratory and Altalytics
+
+- Transformer NLP, causal inference, and social-network analysis applied to online influence and information flows at the scale of millions of posts.
+
+#### Telegram ecosystem and cognitive-security research
+(2026)
+Co-author
+
+- Network science and community detection to study polarization, broker networks, and cross-community narrative transmission.
+
+### Publications & manuscripts
+
+- Quinn, D. , et al. “Polarization, Cognitive Security, and AI-Driven Analysis of Telegram Ecosystems: Implications for Strategic Competition and Military Information Support Operations.” Submitted to *The Cyber Defense Review*, 2026.
+
+- Quinn, D. “Countering Extremism Online: Lessons Learned for U.S. Strategic Counter-ISIS Radicalization Programs.” *Special Warfare Journal*, 2020.
+
+- Quinn, D. “Cyber-Terrorism: A Threat-Based Analysis.” Master’s capstone, Pennsylvania State University, 2020.
+
+- Quinn, D. “Department of Defense Investment in Sustainable Energy Technologies.” Honors thesis, Dickinson College, 2012.
+
+### Mentorship & service
+
+- Mentored student teams from Historically Black Colleges and Universities through SOFWERX on national-security technology challenges.
+
+- Supported MIT Lincoln Laboratory SOCOM Ignite; mentored cadet developers.
+
+- Led intern teams and supervised contractors; conducted technical executive-candidate interviews.
+
+- Facilitated operational–academic research collaboration across five partner institutions.
+
+### Honors
+
+#### Phi Kappa Phi Honor Society
+(2021)
+
+#### Distinguished Military Graduate
+Top 10% of ROTC cadets nationally
+
+#### John Dickinson Sabre Award
+Top-performing ROTC cadet, Dickinson College
+
+### Technical skills
+
+**Programming**: Python, C/C++, Java, SQL
+
+**AI / ML**: PyTorch, TensorFlow, deep neural networks, transformer NLP, causal inference, graph and social-network analysis, machine translation, speech transcription
+
+**Data & systems**: ETL architecture, MySQL, multi-platform data acquisition, Linux, AWS, Google Cloud
+
+**RF & edge**: Software-defined radio, Raspberry Pi, RDS metadata, edge deployment
+
+**Languages**: English (native), Arabic (elementary)
+
+### Military education
+
+Psychological Operations Qualification Course · Army Special Operations Captain’s Career Course · ARSOF Touchstone · ARSOF Brighton · U.S. Army Airborne School · U.S. Army Sapper School
+
+
+---
+
+# Resume
+Source: https://www.devin-quinn.com/resume/
+
+## Devin Quinn
+
+AI/ML Researcher · Data & Research Leader · Information Environment & Operational Innovation
+
+### Summary
+
+Applied AI and data-research leader with U.S. Army operational experience and recent work in causal inference, natural-language processing, social-network analysis, ETL architecture, radio-signal classification, and edge computing. Builds scalable analytic workflows and turns research into decision-ready products for senior leaders. Experienced in leading technical teams, contractors, and interns, building research partnerships, and technical hiring.
+
+### Technical skills
+
+**AI/ML & research**: Python, PyTorch, TensorFlow, deep neural networks, transformer NLP, causal inference, graph theory, social-network analysis, machine translation, transcription
+
+**Data & systems**: ETL design, SQL, MySQL, multi-platform data acquisition, Linux, Raspberry Pi, software-defined radio, C/C++, Java, AWS, Google Cloud
+
+### Experience
+
+#### Chief Data and Research Officer
+(Jun 2025 – Jun 2026)
+Altalytics
+
+- Architected and implemented an end-to-end ETL pipeline for multi-platform data acquisition, transformation, quality control, storage, and analysis.
+
+- Re-engineered and optimized a causal-inference workflow, reducing end-to-end compute time from approximately two weeks to 45 minutes.
+
+- Supervised contractors developing data-acquisition tools; led interns delivering workflow enhancements, including support for multiple social-media platforms.
+
+- Directed data and research priorities across technical teams; conducted technical interviews and advised leadership during the Chief Technology Officer selection process.
+
+#### AI/ML Research Intern
+(Feb 2024 – Dec 2024)
+MIT Lincoln Laboratory
+
+- Researched transformer-based NLP and causal-inference approaches for mapping social-influence networks across social-media platforms.
+
+- Developed Python pipelines with PyTorch and TensorFlow to collect, process, and analyze millions of social-media posts.
+
+- Briefed methods, findings, and operational implications to the U.S. Army Special Operations Command Commanding General and Command Sergeant Major; mentored SOCOM Ignite cadet interns building a transformer-based speech-to-text translation application.
+
+#### Major · Engineer and Psychological Operations Officer
+(May 2012 – Present)
+U.S. Army
+
+- Led soldiers and organizations in training and combat environments; briefed technical, operational, and research findings to senior leaders, including general officers.
+
+- As Head of Innovation and Future Operations Officer, advised on AI, digital innovation, synthetic training environments, and technology adoption; built partnerships with MIT Lincoln Laboratory, SOFWERX, U.S. Army Combat Capabilities Development Command, University of North Carolina at Charlotte, and Norwich University.
+
+- As Officer in Charge, Operational Skills Detachment, led research, development, experimentation, and fielding for radio-signal processing, robotics, social-media analysis, and drone technologies.
+
+- Designed a Raspberry Pi/software-defined-radio collection device and trained 25 users; led development of the Automated Radio Geolocation Understanding System ([ARGUS](https://www.devin-quinn.com/research/#argus)) for radio collection, classification, transcription, translation, and analysis.
+
+- Developed a deep-neural-network approach for commercial-radio signal classification; integrated transcription and machine-translation outputs into SQL workflows.
+
+- Expanding ARGUS with automated data collection and labeling from software-defined-radio recordings and Radio Data System (RDS) metadata; developing a Raspberry Pi edge-compute implementation for portable analysis in resource-constrained environments.
+
+- Mentored Historically Black Colleges and Universities (HBCU) student teams through SOFWERX, helping students apply technology and research concepts to national-security challenges.
+
+### Research & writing
+
+#### “Polarization, Cognitive Security, and AI-Driven Analysis of Telegram Ecosystems: Implications for Strategic Competition and Military Information Support Operations”
+(2026)
+Co-author · Manuscript submitted to *The Cyber Defense Review*
+
+- Applied network science and community-detection methods to analyze Telegram amplification patterns, broker networks, and narrative transmission, with implications for influence-network mapping and cognitive security.
+
+**Additional writing:** “[U.S. Strategic Counter-Radicalization Programs](https://www.devin-quinn.com/assets/pdf/quinn-2020-countering-extremism-online.pdf),” *Special Warfare Journal* · “Cyber-Terrorism: A Threat-Based Analysis,” M.P.S. capstone
+
+### Education
+
+#### M.S., Computer Science
+(2023) Northeastern University
+
+#### M.P.S., Homeland Security — Counterterrorism
+(2020) The Pennsylvania State University
+
+#### B.A., Economics
+(2012) Dickinson College
+
+### Additional
+
+English (native) · Arabic (elementary proficiency) · Portfolio, LinkedIn, and GitHub: devin-quinn.com
+
+
+---
+
+# Use an SDR to Record Local FM Radio Broadcasts
+Source: https://www.devin-quinn.com/2023/11/13/use-an-sdr-to-record-local-fm-radio-broadcasts/
+Published: 2023-11-13
+
+Understanding the local information environment is critical to understanding how disinformation is spread. It parts of the world, FM radio is the most popular medium for mass communication. Radio programs and advertisements can be ripe with disinformation. Sitting around and listening to the radio all day can be a daunting task for an analyst, especially if the radio broadcasts are in a language you don’t understand.
+
+Recording local broadcasts can allow researchers to [convert the audio into text](https://www.devin-quinn.com/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/) which can be [analyzed using natural language processing (NLP) techniques](https://www.devin-quinn.com/2023/11/09/identifying-key-themes-and-messages-with-keybert/). Software defined radio (SDR) antennas can be used with a Linux machine, such as a Raspberry Pi, to record local FM radio broadcasts.
+
+For this you will need an SDR antenna. I used the Nooelec RTL-SDR v5 which can be purchased [here.](https://amzn.to/3MIa7rn) Knowledge of Linux commands and file system is helpful but not necessary for this tutorial. Learn more about the Linux command line [here.](https://www.linuxcommand.org/index.php)
+
+[](https://amzn.to/3MIa7rn)
+
+With your SDR plugged into your Linux machine (or raspberry Pi) open a terminal and enter the following commands.
+
+First you need to install the dependencies.
+
+```
+sudo apt-get install libusb-1.0-0-dev
+sudo apt-get install sox
+```
+
+On as Raspberry Pi you may need to install these additional dependencies.
+
+```
+sudo apt-get install cmake
+sudo apt-get install autotools-dev
+sudo apt-get install automake
+```
+
+Then you will need to download code from GitHub and install it. This code is rtl-sdr software that will allow your SDR to work on your Linux machine.
+
+```
+git clone git://git.osmocom.org/rtl-sdr.git
+cd rtl-sdr
+mkdir build
+cd build
+cmake ../ -DINSTALL_UDEV_RULES=ON
+make
+sudo make install
+sudo cp ../rtl-sdr.rules /etc/udev/rules.d/
+sudo ldconfig
+```
+
+You also need to edit the RTL blacklist with the following command. Nano is a text editor (feel free to use the editor of your choice) open the file with this command.
+
+```
+sudo nano /etc/modprobe.d/blacklist-rtl.conf
+```
+
+Paste the following lines into the blacklist-rt.conf file.
+
+```
+blacklist dvb_usb_rtl28xxu
+blacklist rtl2832
+blacklist rtl2830
+```
+
+Save the file by pressing ctrl+o and exit by pressing ctrl+x.
+
+Now reboot your system so that the changes can take effect. (Leave your SDR plugged in).
+
+```
+reboot
+```
+
+After the system reboots, open your terminal again and enter the following commands to install more dependencies. First you will need to install[ liquid-dsp](https://github.com/jgaeddert/liquid-dsp) which is required by [stereodemux](https://github.com/windytan/stereodemux). Stereodemux is required to record the FM broadcast in stereo. Install liquid-dsp with the following commands.
+
+```
+git clone https://github.com/jgaeddert/liquid-dsp.git
+cd liquid-dsp
+./bootstrap.sh
+./configure
+make
+sudo make install
+sudo ldconfig
+cd
+```
+
+The last cd command returns you to your main directory. Next install stereodemux with the following commands.
+
+```
+git clone https://github.com/windytan/stereodemux
+cd stereodemux
+make
+```
+
+Now you are ready to record local broadcasts. Execute the following command while still in the stereodemux folder as the executable ./demux file is located there. I use -f 102.5M because that is a local FM country radio station. Replace 102.5 with your target FM frequency. The file out.wav is the audio output file. This command will run and record the broadcast until you manually terminate it with the command ctrl+c.
+
+```
+rtl_fm -M fm -l 0 -A std -p 0 -s 192k -g 40 -F 9 -f 102.5M | \
+./demux -r 192k -R 44.1k | \
+sox -t .s16 -r 44.1k -c 2 - -C -4.2 out.wav
+
+```
+
+Now that you have an audio file of the broadcast you can transcribe it into text and even translate it using Open-AI whisper. That technique is described in this [article](https://www.devin-quinn.com/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/). Happy hunting!
+
+
+---
+
+# Use OpenAI Whisper to Transcribe Disinformation Videos for Text Analysis
+Source: https://www.devin-quinn.com/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/
+Published: 2023-11-10
+
+Videos uploaded to the internet are often the preferred medium of choice for the dissemination of disinformation. However, analyzing videos can be tricky as they are a multi-modal medium combining audio and visuals. Transcribing the dialogue of a disinformation video can enable us to use natural language processing (NLP) tools to analyze the resulting text. This tutorial will explain how to use several research tools including yt-dlp, ffmpeg, and openAI-whisper to download disinformation videos and extract the dialogue for text processing.
+
+After YouTube’s crackdown on disinformation in the wake of the 2016/2020 foreign election interference and COVID-19 disinformation campaigns on its platform new streaming services have popped up that allow the hosting of disinformation products. One such platform is [rumble](https://rumble.com/), a video streaming platform that allows users to post on a number of topics including politics, sports, and gaming. The platform has no qualms about hosting disinformation products as seen by the 2022 “docuseries” on COVID-19 disinformation hosted [here](https://rumble.com/c/VaccineSecretsCovidCrisisDocuSeries). This is a good place to pull disinformation videos for the use in this tutorial.
+
+### Download the Video
+
+The first step in transcribing a video for text analysis is to download the video. To download videos from the internet we can use a tool called yt-dlp. Yt-dlp is a fork of the tool youtube-download which was designed to, you guessed it, download videos from youtube. You can learn more about yt-dlp [here.](https://pypi.org/project/yt-dlp/)
+
+**DISCLAIMER:** There is some gray area with downloading videos from the internet. This tutorial is strictly for education/research purposes and is not meant to teach you to do anything nefarious. Remember to always give credit where credit is due and site your sources.
+
+First we need to install yt-dlp so open a terminal on you linux research machine and type the following command. (You can also run all the linux commands in google colab, just add an ! in front of the command).
+
+```
+pip install yt-dlp
+```
+
+After the installation is complete you should be able to use the tool. Copy the url of the video you want to download and download it using the following command, replace the <url> tag with your url.
+
+```
+yt-dlp <url> -o file_name.mp4
+```
+
+Adding the -o (output) file_name.mp4 gives you a cleaner output. Change file_name to what you want to call your video. If your download is interrupted just run the command again, it may take a couple tries.
+
+### Extract the Audio
+
+Next we need to convert the video file to an audio file. We can do this with the tool ffmpeg. Ffmpeg is a powerful command-line media processing tool. I encourage you to read the [docs](https://ffmpeg.org/documentation.html) to see all of its capabilities.
+
+Install ffmpeg in linux with the following command.
+
+```
+pip install ffmpeg
+```
+
+Convert your video file to an audio file with the following command.
+
+```
+ffmpeg -i file_name.mp4 file_name.mp3
+```
+
+Now you can use OpenAI whisper to convert this audio file to a text file.
+
+OpenAI, the folks who brought you ChatGPT, developed whisper as a general purpose speech recognition model. Learn more about it[ here](https://github.com/openai/whisper).
+
+As with all LLMs, it is better to use a GPU as they tend to be more computationally intensive. Free GPUs are available through [google colab](https://colab.research.google.com/). Just select the GPU option when you connect to a runtime.
+
+Then upload your audio file to google colab for use.
+
+Next you will need to install openai-whisper in colab (or on your linux machine, exclude the !) with the following command.
+
+```
+!pip install -U openai-whisper
+```
+
+Next you will import whisper, load a model, and transcribe your audio file. We will use the ‘medium’ model as it is a happy medium (lol) between efficiency and performance. You can read more about the models on the openai-whisper [GitHub page](https://github.com/openai/whisper).
+
+```
+import whisper
+
+model = whisper.load_model("medium")
+result = model.transcribe("file_name.mp3")
+```
+
+Even on a GPU this may take some time to finish. Once complete you can save the audio transcription to a txt file with the following lines of code. (Don’t forget to download the file from colab to save it).
+
+```
+tf = open("file_name.txt", "w")
+tf.write(result['text'])
+tf.close()
+```
+
+Whisper can also be run as a command line tool and has a translate function which can translate the audio as it transcribes it. Here is an example of a translation I did on a Putin speech I downloaded from [here.](https://www.youtube.com/watch?v=M1Iq-i5vtgw) Specify the language with the language tag and the translate tag will translate it to English. If you exclude the language tag it will just transcribe the audio into the specified language. I also specify the model as large which will produce better results but is computationally more intensive. (Remove the ! if you are running this command in a Linux terminal). This command will produce several files, the txt file is the translated transcript. Whisper supports a number of languages, read the [docs](https://github.com/openai/whisper) to find out more.
+
+```
+!whisper putin.mp3 --language Russian --task translate --model large
+```
+
+And there you have it! It really is that simple. You now have text that you can apply other analytical techniques to. Happy hunting!
+
+
+---
+
+# Identifying Key Themes and Messages with KeyBERT
+Source: https://www.devin-quinn.com/2023/11/09/identifying-key-themes-and-messages-with-keybert/
+Published: 2023-11-09
+
+Identifying adversarial key themes and messages is an important step in analyzing online disinformation campaigns. Using AI can help automate the process of detecting novel key themes and messages. That is where KeyBERT comes in!
+
+**What are narratives, themes, and messages?**
+
+**Narrative **– A way of presenting a situation or events that reflect a particular point of view with reasonable or believable logic.
+
+**Theme** – is a distinct, unifying idea that supports a narrative. Key themes represent broad ideas such as love, patriotism, or ‘us versus them’ narratives.
+
+**Message** – is a narrowly focused communication directed at a specific audience to support a specific theme. Key messages are similar to business slogans. Some examples of key messages include “No taxation with representation,” “only you can prevent forest fires,” and “Have it your way!”. Key messages will often be repeated by adversaries in order to indoctrinate target audiences to the ideas that are being disseminated.
+
+**How can we use KeyBERT to automatically detect key themes and messages?**
+
+**Bidirectional Encoder Representations from Transformers** (**BERT**) is a family of language models introduced in October 2018 by researchers at Google and KeyBERT is a minimal and easy-to-use keyword extraction technique that leverages BERT embeddings to create keywords and keyphrases that are most similar to a document. Your can learn more about KeyBERT [here](https://maartengr.github.io/KeyBERT/index.html).
+
+I will now demonstrate how KeyBERT can be used to identify key themes and messages within a corpus of text. As with most large language models (LLMs) KeyBERT can be computationally intensive so I encourage you follow along on a [google colab notebook](https://colab.research.google.com/) where you will have free access to GPU processors by selecting one of the GPU options in the change runtime type menu when you connect to a runtime.
+
+Google colab runs instances of Jupyter notebooks that are preloaded with important data science tools but we will need to install KeyBERT with the following command in order to use it:
+
+```
+!pip install keybert
+```
+
+We will also need to import the matplot libraries in order to do some data visualization:
+
+```
+import matplotlib.pyplot as plt
+import numpy as np
+import itertools
+```
+
+We also need some text to analyze. For this example I chose the book Moby Dick in its entirety because it is a sufficiently long corpus, it is available for free [here](https://www.gutenberg.org/cache/epub/2701/pg2701.txt) (just save it as a .txt file), and it is a complex text which will demonstrate the robustness of this text analysis method.
+
+Upload your txt file to your colab notebook clicking on the file section on the left side.
+
+Next we will read our file into the notebook as a string.
+
+```
+# Read Moby Dick in as a single doc
+with open("mobydick.txt", "r") as file:
+doc = file.read()
+```
+
+We want to clean the text up some by removing unnecessary white-space and making all the words lowercase for better processing.
+
+```
+doc = doc.strip()
+doc = doc.lower()
+```
+
+No we can use keyBERT to download the LLM that we want to use. For identifying the key themes we will stick to the default model of keyBERT which is ‘all-MiniLM-L6-v2’.
+
+```
+from keybert import KeyBERT
+# Use the keyBERT default model
+kw_model = KeyBERT()
+```
+
+Now we can extract the key themes from Moby Dick using the following code snippet. In the arguments I indicate an ngram length of 1-3 which represents the 1 to 3 word length of an ideal key theme. We also compare these short phrases to the entire text document. This is because we are looking for overarching themes so we want to compare the 1 to 3 word phrases to the entire book of Moby Dick to determine lexical similarity. We also change the top_n from the default 5 to 10 so that we get more output.
+
+```
+doc_embeddings, word_embeddings = kw_model.extract_embeddings(doc, keyphrase_ngram_range=(1,3))
+keythemes = kw_model.extract_keywords(doc, doc_embeddings=doc_embeddings, word_embeddings=word_embeddings, keyphrase_ngram_range=(1,3), top_n=10)
+```
+
+The output reveals that our key themes for Moby Dick are: (numbers indicate cosine similarity)
+
+[(‘forswearing sea tempted’, 0.5305), (‘sea usages instinctive’, 0.4956), (‘sea tempted’, 0.4735), (‘honouring whalemen think’, 0.4712), (‘subtleness sea dreaded’, 0.4683), (‘seas wearily lonesomely’, 0.464), (‘sea tempted day’, 0.4603), (‘whaleman discretion’, 0.4601), (‘read fate whalemen’, 0.4598), (‘whaleman discretion certain’, 0.455)]
+
+Without knowing anything about Moby Dick we can see from this output that it is probably about the sea and whaling.
+
+Next we want to analyze the text for key messages. To do this we first need to convert our single large string into a list of sentences. We do this with the following code snippet.
+
+```
+sentences = doc.split(".")
+```
+
+This list of sentences will allow KeyBERT to analyze the phrases by comparing them to their individual sentences rather than the whole text.
+
+We also want to update our LLM from the default to phrase-bert which is a model that is fine-tuned to analyze smaller phrases that you can read more about [here.](https://huggingface.co/whaleloops/phrase-bert)
+
+```
+kw_model = KeyBERT('whaleloops/phrase-bert')
+```
+
+Now we can analyze the text for key messages. For this we want to change our ngram range to 3 to 7 and we want to leave stop words in the text by setting them to None. KeyBERT removes the stop words by default but we want to detect complete phrases so that we can conduct frequency analysis.
+
+```
+doc_embeddings, word_embeddings = kw_model.extract_embeddings(sentences, keyphrase_ngram_range=(3,7), stop_words=None)
+keymessages = kw_model.extract_keywords(sentences, doc_embeddings=doc_embeddings, word_embeddings=word_embeddings,keyphrase_ngram_range=(3,7), stop_words=None)
+```
+
+This step can take sometime. When I ran it on a V100 GPU in colab it took 4 minutes. On a CPU it will take much longer and could crash your kernel.
+
+Because key messages tend to be repeated over and over we will want to combine our KeyBERT detection with frequency analysis in order to identify which phrases are truly the key messages within the corpus. This code snippet conducts frequency analysis. Storing values in a python dictionary will ensure that repeats are not duplicated.
+
+```
+# Evaluate number of occurences of key messages in Moby Dick text
+key_val = {}
+
+for items in keywords:
+for item in items:
+key_val[item[0]] = doc.count(item[0])
+```
+
+After storing key phrases and the number of their occurrences in a dictionary we can sort the values to see which ones occur most frequently.
+
+```
+keys = list(key_val.keys())
+values = list(key_val.values())
+sorted_value_index = np.argsort(values)
+sorted_value_index = np.flip(sorted_value_index)
+sorted_dict = {keys[i]: values[i] for i in sorted_value_index}
+```
+
+Use the following code to truncate this sorted dictionary to create a cleaner plot. 20 items should be relevant enough for this data set. Experiment with that value for other datasets.
+
+```
+short_sort = dict(itertools.islice(sorted_dict.items(), 20))
+```
+
+Now we can visualize this information with matplot.
+
+```
+phrases = list(short_sort.keys())
+occurences = list(short_sort.values())
+
+fig = plt.figure()
+
+plt.barh(phrases, occurences, color='green')
+plt.gca().invert_yaxis()
+
+plt.xlabel("Number of Occurences")
+plt.ylabel("Detected phrases")
+plt.title("KeyBERT Analysis Results")
+
+plt.show()
+```
+
+And there you have it! Clearly the key message in the book Moby Dick is “the sperm whale”. This is about what you would expect from a novel about 19th century whaling.
+
+Classical literature is not the only thing that this technique can be used to analyze. It performs well on analyzing social media posts. Below is a word cloud of the key themes I was able to identify by using this technique to analyze over 42,000 Q-Anon related tweets.
+
+And here are the key messages I was able to identify from those same tweets.
+
+I encourage you all to test this technique on any data that you may have collected to see what sort of interesting results it may reveal!
+
+The code for this example is available [here.](https://colab.research.google.com/drive/117Ld8XjrcxoMw5NuOrn6NrK2jjE56azl)
+
+
+---
+
+# Solving Wordle Using Monte-Carlo Tree Search, Reinforcement Learning, and a Custom AI Algorithm
+Source: https://www.devin-quinn.com/2023/10/08/solving-wordle-using-monte-carlo-tree-search-reinforcement/
+Published: 2023-10-08
+Authors: Annie (Elizabeth) Pates and Devin Quinn
+
+**Abstract**
+
+Wordle is a word guessing game where agents attempt to guess a predetermined five-letter word in six guesses using feedback from the game on the letters used in the previous guess and their placements. Many algorithms can be helpful in optimizing guesses and guessing the target word. We use Monte-Carlo Tree Search, Reinforcement Learning, and a custom Wordle algorithm explore possible strategies for solving Wordle puzzles. Reinforcement Learning, specifically Q-learning, performed best on our Wordle game, solving the puzzle successfully 84% of the time in an average of 4.9 guesses.
+
+### **Introduction**
+
+(Figure: Figure 1: Example of solved Wordle from the New York Times)
+
+Wordle is a simple word guessing game in which an agent has six attempts to guess a five-letter word. The environment consists of six rows of five blank tiles. As the agent submits guesses, feedback is provided in the form of colored tiles. A green tile indicates the correct letter in the correct position. A yellow tile indicates the correct letter but in the wrong position. A black tile indicates that the letter is not part of the correct word, as shown in Figure 1. Wordle guesses must be English words and cannot be a string of random letters.
+
+Launched in Fall 2021, Wordle is now run through the New York Times’ popular gaming platform. Shortly before its peak popularity in February 2022, the game was played over 2 million times daily (The Guardian). According to analysis by the wordfinding site word.tips, the worldwide average number of guesses to solve Wordle is 3.919. Since this data was based on tweeted scores, it is likely to be weighted toward fewer guesses since people are more likely to post better scores.
+
+The wordle dictionary is a finite list of 2,316 common 5-letter words. This makes wordle fully observable, deterministic, sequential, static, discrete and single agent, an excellent candidate for artificial intelligence-generated solution strategies. To determine an efficient solution algorithm, we first needed to design the Wordle game in Python. Then we developed several algorithms: a naïve approach, Monte-Carlo Tree Search, and Reinforcement Learning. Of our approaches, Q-learning performed the best with a success rate of 84% and an average of 4.9 guesses to solve the puzzle.
+
+The paper is divided into the following sections. Section 2 provides background on the relevant algorithms while Section 3 outlines other methods that have been used to solve Wordle problems. Section 4 details our approach to solving the problem. Section 5 compares the effectiveness of the different algorithms and parameters used, and Section 6 summarizes our findings.
+
+### **Background**
+
+Several approaches are possible for finding an optimal Wordle-solving strategy. We began with Monte-Carlo Tree Search in which each of the node states store win/loss statistics from the repeated rollouts. In the first step, Selection a path is chosen from the root to a leaf node with unexplored child nodes. The node is chosen based on a selection policy that balances exploration (finding new paths, in case there is a better one yet to be explored) and exploitation (digging further into the current best discovered path). In the next step, expansion, a random child node is chosen. In the Simulation step, a rollout (or multiple rollouts) is executed following the rollout policy and win/loss statistics are stored in the node. Then in the final stage, those win/loss statistics are passed back up to update the parent nodes.
+
+(Figure: Figure 2: Example of Monte-Carlo Tree Search steps (Image source Wikipedia — Monte-Carlo Tree Search))
+
+In q-learning, the agent must find the optimal policy without having a model of transition probabilities and rewards for the environment. The algorithm works by playing the game a large number of times and then “learning to improve the strategy. At each step of each episode, the algorithm updates the optimal function from being in state S and taking action A. See Figure 3 for the update calculation that is performed at each step. ε-greedy Q-learning allows for exploration to discover better paths the algorithm hasn’t discovered yet with probability ε.
+
+(Figure: Figure 3: Update equation for Q-learning)
+
+The final algorithm our project will use is a Wordle specific (not a general purpose) algorithm that narrows down the space of possible actions based on feedback to the guess. This algorithm relies on the fact that the agent knows all of the possible words that could be the target. With that knowledge, the action space can be reduced each round, making it easier to correctly guess the next time.
+
+### **Related Work**
+
+Many researchers have worked on deriving solutions to Wordle. Bertsimas and Paskov claim to have the first approach that optimally solves Wordle every time. Their approach uses Markov Decision Processes and Exact Dynamic Programming to produce an optimal starting word of “SALET” (MIT Sloan). On average, their algorithm finds the hidden word in 3.421 guesses. Anderson and Meyer use reinforcement learning to find an optimal starting word of “SOARE”. We did not follow their methods because they were attempting to create an approach that is possible for humans to follow, while we are taking advantage of the computer’s ability to recall all possible words. Anderson and Meyer’s approach had a total win rate of 64.8%, and the agent took 6 guesses most of the time. Tyler Glaiel programmed an attempt to guess the optimal first word and found that “ROATE” was best to find the solution fastest but since it is not a possible solution, he suggests “RAISE” for the potential of getting the answer on the first guess. This disparate recommendations of the “best” starting word show that there is still work to be done optimizing an algorithm that solves Wordle.
+
+### **Approach**
+
+#### **Creating the Environment**
+
+In order to test our approaches to solving Wordle, we first needed to create an environment in which manual or programmed agents could play the game multiple times based on their strategies. For this environment, we used the list of 2,316 common 5-letter words that is used by the Wordle game designers. This allowed us to keep the state space a manageable size, in addition to making the game more fair and fun for human players. The game was designed to play exactly like Wordle. When a user inputs a guess, our environment returns a sequence of five characters that are either g (green tile), y (yellow tile), or b (black tile). Agents can use this feedback to inform their next guess, leading to either a win or a loss at the end of six guesses. We also designed the option to play the game repeatedly, calculating a win rate and average number of guesses the agent made at the end of the session.
+
+(Figure: Figure 4: Our programmed Wordle environment)
+
+### **Naïve Approach**
+
+To set a performance benchmark, we developed a naïve approach that benefits from past research and the ability of our agent to know all of the possible words for the target. To begin, the agent selects from one of six words determined by past research to be optimal starting words: “slate”, “crane”, “slant”, “trace”, “crate”, and “carte”. After each guess, the agent tracks which new yellow and black letters were revealed and the locations of any green letters. Going through the list of potential words, it removes all words that contain black letters. Next, it selects a word from the remaining list that has “green” letters at the appropriate places as determined by past results. In this way, it is not always optimal to try to get as many letters correct as soon as possible. Finding out the target word does not include a common letter can reduce the state space by as much or more as finding out that it contains a common letter.
+
+### **Monte Carlo Tree Search**
+
+For our MCTS approach to the Wordle game our selection process begins with feedback from the initial guess. This feedback allows for expansion of the green and yellow trees of word options by using letter value indicators provided in the feedback. Words with green letters are placed in the green tree while words with yellow letters are placed in the yellow tree while words containing black letters are removed from the list of remaining viable word options. In the simulation phase the words in the yellow and green trees are given weights based on how many green and yellow letters they contain respectively. A weight of 1 is given per green or yellow letter. The max weight possible is 5. A random number is assigned and based on this value either the green tree or the yellow tree is expanded further with more weight being given to the green tree, this is the seed value. The chosen tree is then expanded only to the depth of the current max weight. A new word at this level is chosen at random and then backpropagated to be the new guess where the process repeats itself until the correct word is found or the number of attempts is exhausted.
+
+### **Reinforcement Learning**
+
+In order to apply Q-Learning to the Wordle environment, we needed to determine episode states and actions and to create an effective reward function. We defined a state to be a tuple of the current guess and the result of that guess (ex. “gbbyb” for green, black, black, green, and yellow letters). The initial state was set to a guess of None and a result of “bbbbb”. The action was defined as the next guess, as selected from the list of possible words. While at first, the initial guess each round will be a random selection from the list, as the agent explores the environment, it will choose based on the past calculated Q-values.
+
+The reward function is based on the result of the guess, the outcome of the game, and how the guess reduces the state space. A win yields a reward of 1000. In the result, each green letter increases the reward by 2 and each yellow letter increases it by 1. The final piece is a filtering effect- comparing the size of the list at the previous state to the size of the list after the guess has been made. Just like in the naïve approach, potential actions are eliminated based on whether they contain “black” letters or don’t contain “green” letters in the correct place. The more actions a guess eliminates, the higher the reward.
+
+At the beginning of training, Q-values for all state, action pairs are set to be zero. Guesses are chosen using an ε-greedy approach, where with probability = ε, a random word is chosen. Otherwise, the best word is chosen based on the highest Q-value (chosen randomly from among the words with the highest value). This allows for the agent balance between exploiting the guesses it knows yield good outcomes and exploring unknown guesses in case there is one that works better. The ε value can be tweaked to adjust the balance between exploration and exploitation. The agent plays the chosen guess and uses the result to update the Q-table based on the reward function and the update equation shown above. After each guess, the pool of possible remaining words is filtered during the reward calculation.
+
+The Q agent uses many of the same criteria to filter words as the naïve approach. The primary difference comes in how it chooses the next word- opting for one that it knows has been effective in the past rather than choosing at random.
+
+After several thousand rounds of training, the Q-table is set, and our agent embarks on its testing rounds based on the previously calculated Q-values, with learning and exploration factors set to zero.
+
+### **Experiments and Results**
+
+#### **Naïve Approach**
+
+The naïve approach was able to generate an algorithm that guessed the hidden word 49% of the time out of 1000 games run. The naïve agent took on average 5.45 guesses. While this is well below the results from human and other research, it serves as a good baseline.
+
+#### **MCTS**
+
+(Figure: Figure 5: MCTS diagram for the Wordle implementation)
+
+The Monte Carlo Tree Search agent was able to improve on our naïve agent. At its peak, MCTS yielded a success rate of 52.2% and averaged 5.04 guesses. Empirically, we were able to determine that the agent performed better when the “seed threshold” was lower. In effect, the agent is more successful when it is biased toward green letters rather than yellow ones. While the increase in win percentage is marginal compared to our naïve agent, the difference in guesses required is significant enough to make MCTS a strong improvement. MCTS can take several iterations to learn a space, so it is possible that the agent does not have enough experience in an environment before its six guesses are over. The guess limit restricts how successful the MCTS agent can be.
+
+(Figure: Figure 6: Results of Monte Carlo Tree Search Agent. Agent is more successful with lower seed threshold. With a seed threshold of 1, agent succeeds 52% of the time and takes 5.04 guesses.
+)
+
+### **Reinforcement Learning**
+
+The Q-learning agent was very successful in guessing the hidden word. With 10,000 training sessions and 1000 tests, it won 84% of games and averaged 4.88 guesses. This improvement in win rate is consistent across a range of variables.
+
+Changing the weights assigned to green and yellow letters in the reward function has little effect on the outcome, indicating that a majority of the effectiveness comes from how much the state space is limited by the color of letters in the result. Success rates and average guesses were not significantly different whether weights were 200 and 100 or 2 and 1.
+
+Results were also not significantly altered by changing epsilon values or running more rounds of training. This also indicates that much of the effectiveness of the algorithm comes from limiting the state space for subsequent guesses, since there appears to be little tradeoff between exploration and exploitation. Perhaps this is because the potential for state-action pairs is enormous, even with the limited dictionary of 2316 words. The state is a tuple of any word in the dictionary as a guess and its feedback compared to any other word as the target. When paired with the action which is yet another dictionary word, there are over 12 billion state-action pairs unless the state space is reduced. This makes it very hard to meaningfully explore the space no matter the exploration factor or how many rounds of training are completed.
+
+(Figure: Figure 7: Results of Q-Learning Agent. Agent is more successful with lower seed threshold. With a seed threshold of 1, agent succeeds 52% of the time and takes 5.04 guesses)
+
+### **Conclusion**
+
+We found that the best approach to solving Wordle is to use Q-Learning with a reward function based on win state, green and yellow letters returned, and ability of each guess to reduce the remaining potential words. Regardless of weights in the reward function and exploration factors, this approach consistently achieved a success rate of around 83% in less than 5 guesses. This result outperforms Anderson & Meyer’s attempts to design an agent with human restrictions. The Q agent appears to require more guesses than human performance on average, however that data is likely skewed to overreport high scores.
+
+(Figure: Figure 8: Comparison of our approaches with results of other research. Our Q-learning model doesn’t match the results of Bertsimas and Paskov but outperforms the human-mimicking model by Anderson and Meyers.)
+
+If the agent could visit enough state-action pairs, it should be possible for it to learn the best move to perform in any scenario. Since some scenarios are very unlikely to be explored given how much the list gets filtered with every guess, this would likely require millions of training episodes before real improvement could be made beyond the baseline of 84%. With more research, we would like to explore this possibility. Some approaches also took into account the probability of certain letters following others to determine potential useful guesses. This would also be an interesting avenue for future research.
+
+### **Code**
+
+Please visit our GitHub repository to see our code: [https://github.com/devin-p-quinn/wordle_solver/blob/main/wordle.py](https://github.com/devin-p-quinn/wordle_solver/blob/main/wordle.py)
+
+### **References**
+
+Anderson, B.J., Meyer, J.G. 2022. Finding the optimal human strategy for wordle using maximum correct letter probabilities and reinforcement learning. [http://dx.doi.org/10.48550/](http://dx.doi.org/10.48550/) ARXIV.2202.00557.
+
+Bertsimas, D., Paskov, A. 2022, September 20. An Exact and Interpretable Solution to Wordle. *MIT Sloan*. [https://auction-upload-files.s3.amazonaws.com/Wordle_Paper_Final.pdf.](https://auction-upload-files.s3.amazonaws.com/Wordle_Paper_Final.pdf.)
+
+Glaiel, T. 2021. The mathematically optimal first guess in wordle. [https://medium.com/@tglaiel/the-mathematically-optimal-first-guess-in-wordle-cbcb03c19b0a.](https://medium.com/@tglaiel/the-mathematically-optimal-first-guess-in-wordle-cbcb03c19b0a.)
+
+Hall, R. 2022, January 11. *Wordle Creator Overwhelmed by Global Success of Hit Puzzle.* The Guardian. [https://www.theguardian.com/games/2022/jan/11/wordle-creator-overwhelmed-by-global-success-of-hit-puzzle](https://www.theguardian.com/games/2022/jan/11/wordle-creator-overwhelmed-by-global-success-of-hit-puzzle)
+
+Ho, A. 2022, March 6. Solving Wordle with Reinforcement Learning. Weights & Biases. [https://wandb.ai/andrewkho/wordle-solver/reports/Solving-Wordle-with-Reinforcement-Learning–VmlldzoxNTUzOTc4.](https://wandb.ai/andrewkho/wordle-solver/reports/Solving-Wordle-with-Reinforcement-Learning--VmlldzoxNTUzOTc4.)
+
+Iancu, Mirela. 2022, January. Where in the World is the Best at Solving Wordle? *Wordtips. *[https://word.tips/wordle-wizards.](https://word.tips/wordle-wizards.)
+
+Trencseni, M. 2022, January 19. Optimal Coverage for Wordle with Monte Carlo Methods.* Bytepawn*. [https://bytepawn.com/optimal-coverage-for-wordle-with-monte-carlo-methods.html#optimal-coverage-for-wordle-with-monte-carlo-methods.](https://bytepawn.com/optimal-coverage-for-wordle-with-monte-carlo-methods.html#optimal-coverage-for-wordle-with-monte-carlo-methods.)
