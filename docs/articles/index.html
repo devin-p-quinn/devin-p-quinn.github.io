@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles · Devin Quinn</title>
+<meta name="description" content="Project write-ups and technical articles by Devin Quinn on NLP, speech transcription, software-defined radio, and reinforcement learning.">
+<meta name="author" content="Devin Quinn">
+<link rel="canonical" href="https://www.devin-quinn.com/articles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Articles · Devin Quinn">
+<meta property="og:description" content="Project write-ups and technical articles by Devin Quinn on NLP, speech transcription, software-defined radio, and reinforcement learning.">
+<meta property="og:url" content="https://www.devin-quinn.com/articles/">
+<meta property="og:image" content="https://www.devin-quinn.com/assets/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Devin Quinn</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research/">Research</a>
+      <a href="/publications/">Publications</a>
+      <a href="/cv/">CV</a>
+      <a href="/resume/">Resume</a>
+      <a href="/articles/" aria-current=page>Articles</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <div class="wrap">
+<h1>Articles</h1>
+<p class="page-intro">Write-ups of my research and engineering projects, from graduate coursework to hands-on tutorials.</p>
+<ul class="notes">
+<li><a class="thumb" href="/2023/11/13/use-an-sdr-to-record-local-fm-radio-broadcasts/" tabindex="-1" aria-hidden="true"><img src="/assets/img/notes/sdr-1024x963.jpg" alt="" loading="lazy"></a><div><time datetime="2023-11-13">November 13, 2023 · Tutorial · Precursor to ARGUS</time><a class="t" href="/2023/11/13/use-an-sdr-to-record-local-fm-radio-broadcasts/">Use an SDR to Record Local FM Radio Broadcasts</a><p>Understanding the local information environment is critical to understanding how disinformation is spread. It parts of the world, FM radio is the most popular medium for mass communication. Radio programs and…</p></div></li>
+<li><a class="thumb" href="/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/" tabindex="-1" aria-hidden="true"><img src="/assets/img/notes/open_ai_whisper-1024x682.png" alt="" loading="lazy"></a><div><time datetime="2023-11-10">November 10, 2023 · Tutorial · Speech-to-text for NLP</time><a class="t" href="/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/">Use OpenAI Whisper to Transcribe Disinformation Videos for Text Analysis</a><p>Videos uploaded to the internet are often the preferred medium of choice for the dissemination of disinformation. However, analyzing videos can be tricky as they are a multi-modal medium combining audio and visuals…</p></div></li>
+<li><a class="thumb" href="/2023/11/09/identifying-key-themes-and-messages-with-keybert/" tabindex="-1" aria-hidden="true"><img src="/assets/img/notes/keybert-812368580-1-1024x482.png" alt="" loading="lazy"></a><div><time datetime="2023-11-09">November 9, 2023 · M.S. final project · Northeastern University</time><a class="t" href="/2023/11/09/identifying-key-themes-and-messages-with-keybert/">Identifying Key Themes and Messages with KeyBERT</a><p>Identifying adversarial key themes and messages is an important step in analyzing online disinformation campaigns. Using AI can help automate the process of detecting novel key themes and messages. That is where KeyBERT…</p></div></li>
+<li><a class="thumb" href="/2023/10/08/solving-wordle-using-monte-carlo-tree-search-reinforcement/" tabindex="-1" aria-hidden="true"><img src="/assets/img/notes/wordle.png" alt="" loading="lazy"></a><div><time datetime="2023-10-08">October 8, 2023 · Graduate AI course project · Northeastern University</time><a class="t" href="/2023/10/08/solving-wordle-using-monte-carlo-tree-search-reinforcement/">Solving Wordle Using Monte-Carlo Tree Search, Reinforcement Learning, and a Custom AI Algorithm</a><p>Comparing Monte-Carlo Tree Search, Q-learning, and a custom heuristic for solving Wordle; Q-learning solved 84% of puzzles in an average of 4.9 guesses.</p></div></li>
+</ul>
+
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Devin Quinn</span>
+    <span>Views expressed are my own and do not represent the U.S. Army or Department of Defense.</span>
+  </div>
+</footer>
+<script>
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
+             : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>

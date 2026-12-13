@@ -1,0 +1,5 @@
+# Private source documents (contain phone numbers and references) — never publish
+*.docx
+*.doc
+__pycache__/
+.DS_Store

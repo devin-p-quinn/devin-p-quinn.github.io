@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use OpenAI Whisper to Transcribe Disinformation Videos for Text Analysis · Devin Quinn</title>
+<meta name="description" content="Videos uploaded to the internet are often the preferred medium of choice for the dissemination of disinformation. However, analyzing videos can be tricky as they are a multi-modal medium combining audio and visuals…">
+<meta name="author" content="Devin Quinn">
+<link rel="canonical" href="https://www.devin-quinn.com/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use OpenAI Whisper to Transcribe Disinformation Videos for Text Analysis · Devin Quinn">
+<meta property="og:description" content="Videos uploaded to the internet are often the preferred medium of choice for the dissemination of disinformation. However, analyzing videos can be tricky as they are a multi-modal medium combining audio and visuals…">
+<meta property="og:url" content="https://www.devin-quinn.com/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/">
+<meta property="og:image" content="https://www.devin-quinn.com/assets/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Devin Quinn</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research/">Research</a>
+      <a href="/publications/">Publications</a>
+      <a href="/cv/">CV</a>
+      <a href="/resume/">Resume</a>
+      <a href="/articles/" aria-current=page>Articles</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <div class="wrap">
+<a class="backlink" href="/articles/">&larr; All articles</a>
+<header class="article-head">
+  <h1>Use OpenAI Whisper to Transcribe Disinformation Videos for Text Analysis</h1>
+  <p class="meta"><time datetime="2023-11-10">November 10, 2023</time></p>
+</header>
+<article class="article">
+<figure><img loading="lazy" src="/assets/img/notes/open_ai_whisper-1024x682.png" alt="" /></figure>
+
+<p>Videos uploaded to the internet are often the preferred medium of choice for the dissemination of disinformation. However, analyzing videos can be tricky as they are a multi-modal medium combining audio and visuals. Transcribing the dialogue of a disinformation video can enable us to use natural language processing (NLP) tools to analyze the resulting text. This tutorial will explain how to use several research tools including yt-dlp, ffmpeg, and openAI-whisper to download disinformation videos and extract the dialogue for text processing. </p>
+
+<p>After YouTube&#8217;s crackdown on disinformation in the wake of the 2016/2020 foreign election interference and COVID-19 disinformation campaigns on its platform new streaming services have popped up that allow the hosting of disinformation products. One such platform is <a href="https://rumble.com/" target="_blank" rel="noopener" title="">rumble</a>, a video streaming platform that allows users to post on a number of topics including politics, sports, and gaming. The platform has no qualms about hosting disinformation products as seen by the 2022 &#8220;docuseries&#8221; on COVID-19 disinformation hosted <a href="https://rumble.com/c/VaccineSecretsCovidCrisisDocuSeries" target="_blank" rel="noopener" title="">here</a>. This is a good place to pull disinformation videos for the use in this tutorial.</p>
+
+<h2>Download the Video</h2>
+
+<p>The first step in transcribing a video for text analysis is to download the video. To download videos from the internet we can use a tool called yt-dlp. Yt-dlp is a fork of the tool youtube-download which was designed to, you guessed it, download videos from youtube. You can learn more about yt-dlp <a href="https://pypi.org/project/yt-dlp/" target="_blank" rel="noopener" title="">here.</a></p>
+
+<p><strong>DISCLAIMER:</strong> There is some gray area with downloading videos from the internet. This tutorial is strictly for education/research purposes and is not meant to teach you to do anything nefarious. Remember to always give credit where credit is due and site your sources.</p>
+
+<p>First we need to install yt-dlp so open a terminal on you linux research machine and type the following command. (You can also run all the linux commands in google colab, just add an ! in front of the command).</p>
+
+<pre><code>pip install yt-dlp</code></pre>
+
+<p>After the installation is complete you should be able to use the tool. Copy the url of the video you want to download and download it using the following command, replace the &lt;url&gt; tag with your url.</p>
+
+<pre><code>yt-dlp &lt;url&gt; -o file_name.mp4</code></pre>
+
+<p>Adding the -o (output) file_name.mp4 gives you a cleaner output. Change file_name to what you want to call your video. If your download is interrupted just run the command again, it may take a couple tries.</p>
+
+<h2>Extract the Audio</h2>
+
+<p>Next we need to convert the video file to an audio file. We can do this with the tool ffmpeg. Ffmpeg is a powerful command-line media processing tool. I encourage you to read the <a href="https://ffmpeg.org/documentation.html" target="_blank" rel="noopener" title="">docs</a> to see all of its capabilities.</p>
+
+<p>Install ffmpeg in linux with the following command. </p>
+
+<pre><code>pip install ffmpeg</code></pre>
+
+<p>Convert your video file to an audio file with the following command.</p>
+
+<pre><code>ffmpeg -i file_name.mp4 file_name.mp3</code></pre>
+
+<p>Now you can use OpenAI whisper to convert this audio file to a text file. </p>
+
+<p>OpenAI, the folks who brought you ChatGPT, developed whisper as a general purpose speech recognition model. Learn more about it<a href="https://github.com/openai/whisper" target="_blank" rel="noopener" title=""> here</a>.</p>
+
+<p>As with all LLMs, it is better to use a GPU as they tend to be more computationally intensive. Free GPUs are available through <a href="https://colab.research.google.com/" target="_blank" rel="noopener" title="">google colab</a>. Just select the GPU option when you connect to a runtime.</p>
+
+<figure><img loading="lazy" src="/assets/img/notes/Screenshot-from-2023-11-08-17-00-51.png" alt="" /></figure>
+
+<p>Then upload your audio file to google colab for use.</p>
+
+<figure><img loading="lazy" src="/assets/img/notes/Screenshot-from-2023-11-10-17-50-10.png" alt="" /></figure>
+
+<p>Next you will need to install openai-whisper in colab (or on your linux machine, exclude the !) with the following command. </p>
+
+<pre><code>!pip install -U openai-whisper</code></pre>
+
+<p>Next you will import whisper, load a model, and transcribe your audio file. We will use the &#8216;medium&#8217; model as it is a happy medium (lol) between efficiency and performance. You can read more about the models on the openai-whisper <a href="https://github.com/openai/whisper" target="_blank" rel="noopener" title="">GitHub page</a>.</p>
+
+<pre><code>import whisper
+
+model = whisper.load_model(&quot;medium&quot;)
+result = model.transcribe(&quot;file_name.mp3&quot;)</code></pre>
+
+<p>Even on a GPU this may take some time to finish. Once complete you can save the audio transcription to a txt file with the following lines of code. (Don&#8217;t forget to download the file from colab to save it).</p>
+
+<pre><code>tf = open(&quot;file_name.txt&quot;, &quot;w&quot;)
+tf.write(result[&#39;text&#39;])
+tf.close()</code></pre>
+
+<p>Whisper can also be run as a command line tool and has a translate function which can translate the audio as it transcribes it. Here is an example of a translation I did on a Putin speech I downloaded from <a href="https://www.youtube.com/watch?v=M1Iq-i5vtgw" target="_blank" rel="noopener" title="">here.</a> Specify the language with the language tag and the translate tag will translate it to English. If you exclude the language tag it will just transcribe the audio into the specified language. I also specify the model as large which will produce better results but is computationally more intensive. (Remove the ! if you are running this command in a Linux terminal). This command will produce several files, the txt file is the translated transcript. Whisper supports a number of languages, read the <a href="https://github.com/openai/whisper" target="_blank" rel="noopener" title="">docs</a> to find out more. </p>
+
+<pre><code>!whisper putin.mp3 --language Russian --task translate --model large </code></pre>
+
+<p>And there you have it! It really is that simple. You now have text that you can apply other analytical techniques to. Happy hunting!</p>
+
+</article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Devin Quinn</span>
+    <span>Views expressed are my own and do not represent the U.S. Army or Department of Defense.</span>
+  </div>
+</footer>
+<script>
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
+             : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>

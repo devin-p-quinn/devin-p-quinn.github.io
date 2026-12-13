@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Devin Quinn</title>
+<meta name="description" content="Research projects by Devin Quinn: ARGUS radio collection and classification, social-influence mapping with causal inference, and network analysis of Telegram ecosystems.">
+<meta name="author" content="Devin Quinn">
+<link rel="canonical" href="https://www.devin-quinn.com/research/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research · Devin Quinn">
+<meta property="og:description" content="Research projects by Devin Quinn: ARGUS radio collection and classification, social-influence mapping with causal inference, and network analysis of Telegram ecosystems.">
+<meta property="og:url" content="https://www.devin-quinn.com/research/">
+<meta property="og:image" content="https://www.devin-quinn.com/assets/img/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Devin Quinn</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research/" aria-current=page>Research</a>
+      <a href="/publications/">Publications</a>
+      <a href="/cv/">CV</a>
+      <a href="/resume/">Resume</a>
+      <a href="/articles/">Articles</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <div class="wrap">
+<h1>Research</h1>
+<p class="page-intro">My work applies machine learning to the information environment: building data pipelines and models that turn large, messy, multi-modal streams into evidence that decision-makers can use.</p>
+
+<h2 class="section-title">Current &amp; recent projects</h2>
+
+<section class="project" id="argus">
+  <h2>ARGUS: Automated Radio Geolocation Understanding System <span class="status">Ongoing</span></h2>
+  <p class="meta">Research lead and developer &middot; 2024&ndash;present</p>
+  <p>ARGUS is an AI-enabled capability for collecting, classifying, transcribing, translating, analyzing, and geolocating commercial radio broadcasts, built to run on low-cost hardware in constrained environments.</p>
+  <ul>
+    <li>Developed a deep-neural-network approach to commercial-radio signal classification and broadcast analysis.</li>
+    <li>Integrated speech transcription and machine translation outputs into a SQL database for structured retrieval and analysis.</li>
+    <li>Built a Raspberry Pi and software-defined-radio (SDR) collection device and trained 25 users to field it.</li>
+    <li>Extending the pipeline with SDR recordings and Radio Data System (RDS) metadata to collect and label training data automatically.</li>
+    <li>Developing an edge-compute Raspberry Pi implementation for portable collection and geolocation.</li>
+  </ul>
+  <p>The project began as the Commercial Radio Analysis Machine (CRAM) with researchers from the Norwich University Applied Research Institute. A technical paper on its architecture, data methodology, model development, and edge implementation is in preparation. Background: <a href="/2023/11/13/use-an-sdr-to-record-local-fm-radio-broadcasts/">recording FM broadcasts with an SDR</a>.</p>
+</section>
+
+<section class="project" id="influence">
+  <h2>Social influence &amp; causal inference</h2>
+  <p class="meta">MIT Lincoln Laboratory &middot; Altalytics &middot; 2024&ndash;2026</p>
+  <p>This work maps how influence and information flow across social-media platforms by combining transformer-based NLP, causal-inference methods, and social-network analysis.</p>
+  <ul>
+    <li>Built scalable data-acquisition and processing workflows in Python, PyTorch, and TensorFlow for millions of social-media posts.</li>
+    <li>Architected an end-to-end, multi-platform ETL pipeline covering acquisition, transformation, quality control, storage, and analysis.</li>
+    <li>Re-engineered a causal-inference workflow, cutting end-to-end compute time from about two weeks to 45&nbsp;minutes and enabling rapid iteration.</li>
+    <li>Briefed methods and findings to the Commanding General and Command Sergeant Major of U.S. Army Special Operations Command.</li>
+  </ul>
+</section>
+
+<section class="project" id="telegram">
+  <h2>Telegram ecosystems &amp; cognitive security</h2>
+  <p class="meta">Co-author &middot; 2026 &middot; <a href="/publications/">Manuscript under review</a></p>
+  <p>This project applies network science and community detection to Telegram, studying ecosystem polarization, narrative amplification, broker networks, and how information moves between communities. It connects these findings to influence-network mapping, early warning of narrative escalation, and cognitive security.</p>
+</section>
+
+<h2 class="section-title">Project articles</h2>
+<p class="prose">Detailed write-ups of earlier projects (KeyBERT theme detection, reinforcement learning for Wordle, Whisper transcription pipelines, and SDR broadcast collection) are on the <a href="/articles/">Articles</a> page. Code is on <a href="https://github.com/devin-p-quinn">GitHub</a>.</p>
+
+<h2 class="section-title">Collaborators &amp; partners</h2>
+<p class="prose">MIT Lincoln Laboratory &middot; Norwich University Applied Research Institute &middot; University of North Carolina at Charlotte &middot; SOFWERX &middot; U.S. Army Combat Capabilities Development Command (DEVCOM)</p>
+
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Devin Quinn</span>
+    <span>Views expressed are my own and do not represent the U.S. Army or Department of Defense.</span>
+  </div>
+</footer>
+<script>
+  document.querySelector('.theme-toggle').addEventListener('click', function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
+             : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>
