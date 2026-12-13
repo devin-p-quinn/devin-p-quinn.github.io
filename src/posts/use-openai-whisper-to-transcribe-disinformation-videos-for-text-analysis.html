@@ -22,11 +22,11 @@
 
 <p>First we need to install yt-dlp so open a terminal on you linux research machine and type the following command. (You can also run all the linux commands in google colab, just add an ! in front of the command).</p>
 
-<pre><code>pip install yt-dlp</code></pre>
+<pre><code class="language-bash">pip install yt-dlp</code></pre>
 
 <p>After the installation is complete you should be able to use the tool. Copy the url of the video you want to download and download it using the following command, replace the &lt;url&gt; tag with your url.</p>
 
-<pre><code>yt-dlp &lt;url&gt; -o file_name.mp4</code></pre>
+<pre><code class="language-bash">yt-dlp &lt;url&gt; -o file_name.mp4</code></pre>
 
 <p>Adding the -o (output) file_name.mp4 gives you a cleaner output. Change file_name to what you want to call your video. If your download is interrupted just run the command again, it may take a couple tries.</p>
 
@@ -36,11 +36,11 @@
 
 <p>Install ffmpeg in linux with the following command. </p>
 
-<pre><code>pip install ffmpeg</code></pre>
+<pre><code class="language-bash">pip install ffmpeg</code></pre>
 
 <p>Convert your video file to an audio file with the following command.</p>
 
-<pre><code>ffmpeg -i file_name.mp4 file_name.mp3</code></pre>
+<pre><code class="language-bash">ffmpeg -i file_name.mp4 file_name.mp3</code></pre>
 
 <p>Now you can use OpenAI whisper to convert this audio file to a text file. </p>
 
@@ -56,23 +56,23 @@
 
 <p>Next you will need to install openai-whisper in colab (or on your linux machine, exclude the !) with the following command. </p>
 
-<pre><code>!pip install -U openai-whisper</code></pre>
+<pre><code class="language-notebook">!pip install -U openai-whisper</code></pre>
 
 <p>Next you will import whisper, load a model, and transcribe your audio file. We will use the &#8216;medium&#8217; model as it is a happy medium (lol) between efficiency and performance. You can read more about the models on the openai-whisper <a href="https://github.com/openai/whisper" target="_blank" rel="noopener" title="">GitHub page</a>.</p>
 
-<pre><code>import whisper
+<pre><code class="language-python">import whisper
 
 model = whisper.load_model(&quot;medium&quot;)
 result = model.transcribe(&quot;file_name.mp3&quot;)</code></pre>
 
 <p>Even on a GPU this may take some time to finish. Once complete you can save the audio transcription to a txt file with the following lines of code. (Don&#8217;t forget to download the file from colab to save it).</p>
 
-<pre><code>tf = open(&quot;file_name.txt&quot;, &quot;w&quot;)
+<pre><code class="language-python">tf = open(&quot;file_name.txt&quot;, &quot;w&quot;)
 tf.write(result[&#39;text&#39;])
 tf.close()</code></pre>
 
 <p>Whisper can also be run as a command line tool and has a translate function which can translate the audio as it transcribes it. Here is an example of a translation I did on a Putin speech I downloaded from <a href="https://www.youtube.com/watch?v=M1Iq-i5vtgw" target="_blank" rel="noopener" title="">here.</a> Specify the language with the language tag and the translate tag will translate it to English. If you exclude the language tag it will just transcribe the audio into the specified language. I also specify the model as large which will produce better results but is computationally more intensive. (Remove the ! if you are running this command in a Linux terminal). This command will produce several files, the txt file is the translated transcript. Whisper supports a number of languages, read the <a href="https://github.com/openai/whisper" target="_blank" rel="noopener" title="">docs</a> to find out more. </p>
 
-<pre><code>!whisper putin.mp3 --language Russian --task translate --model large </code></pre>
+<pre><code class="language-notebook">!whisper putin.mp3 --language Russian --task translate --model large </code></pre>
 
 <p>And there you have it! It really is that simple. You now have text that you can apply other analytical techniques to. Happy hunting!</p>

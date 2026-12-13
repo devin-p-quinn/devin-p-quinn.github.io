@@ -202,3 +202,44 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .notes .thumb { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; border: 1px solid var(--rule); background: #fff; }
 .notes .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 599px) { .notes .thumb { max-width: 16rem; } }
+
+/* ---------- Code blocks (articles) ---------- */
+.code {
+  --c-bg: #0f141a; --c-bar: #161d26; --c-border: #252e3a; --c-text: #e6edf3; --c-dim: #8b949e;
+  margin: 1.5rem 0 1.75rem; border: 1px solid var(--c-border); border-radius: 10px;
+  background: var(--c-bg); overflow: hidden;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 16px -8px rgba(16, 24, 40, 0.25);
+}
+.code-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.4rem 0.6rem 0.4rem 1rem; background: var(--c-bar); border-bottom: 1px solid var(--c-border);
+  font: 600 0.72rem/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-dim);
+}
+.code-bar span::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #3fb950; margin-right: 0.55rem; vertical-align: 0.05em; opacity: 0.85; }
+.code .copy {
+  font: 500 0.75rem/1 var(--sans); letter-spacing: 0.02em; text-transform: none;
+  color: var(--c-dim); background: transparent; border: 1px solid var(--c-border);
+  border-radius: 6px; padding: 0.35rem 0.6rem; cursor: pointer; transition: color .15s, border-color .15s, background .15s;
+}
+.code .copy:hover { color: var(--c-text); border-color: #3a4554; background: #1c2430; }
+.code .copy.done { color: #3fb950; border-color: #2f6f3e; }
+.code pre {
+  margin: 0; border: 0; border-radius: 0; background: transparent; color: var(--c-text);
+  padding: 1rem 1.15rem 1.1rem; font: 0.84rem/1.65 var(--mono); tab-size: 4;
+  scrollbar-color: #3a4554 transparent;
+}
+.code pre code { background: none; padding: 0; font-size: inherit; }
+/* Pygments tokens (GitHub-dark inspired) */
+.code .c, .code .c1, .code .cm, .code .ch, .code .cs { color: #8b949e; font-style: italic; }
+.code .k, .code .kn, .code .kd, .code .kc, .code .kr, .code .kt, .code .ow { color: #ff7b72; }
+.code .s, .code .s1, .code .s2, .code .sa, .code .sb, .code .sd, .code .se, .code .si, .code .sh, .code .dl { color: #a5d6ff; }
+.code .mi, .code .mf, .code .m, .code .il, .code .mh { color: #79c0ff; }
+.code .nb, .code .bp { color: #79c0ff; }
+.code .nf, .code .fm, .code .nc { color: #d2a8ff; }
+.code .nv, .code .vg, .code .vi { color: #ffa657; }
+.code .nn { color: #e6edf3; }
+.code .o { color: #ff7b72; }
+.code .p { color: #c9d1d9; }
+.code .nt, .code .na { color: #7ee787; }
+.code .cmd { color: #d2a8ff; }
+.code .flag { color: #79c0ff; }

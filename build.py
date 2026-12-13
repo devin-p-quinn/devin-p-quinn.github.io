@@ -72,13 +72,55 @@ def fmt_date(iso):
     return datetime.date.fromisoformat(iso).strftime("%B %-d, %Y")
 
 
+LANG_LABELS = {"python": "Python", "bash": "Shell", "notebook": "Notebook cell", "conf": "Config"}
+LEXERS = {"python": "python", "bash": "bash", "notebook": "bash", "conf": "ini"}
+
+
+def shell_accents(code):
+    """Colour the command name at the start of each shell line and any -flags (text outside tags only)."""
+    code = re.sub(r'<span class="w">(\s*)</span>', r"\1", code)
+    out = []
+    for line in code.split("\n"):
+        line = re.sub(r"^(\s*!?)((?:sudo\s+)?[A-Za-z_./][\w./-]*)", r'\1<span class="cmd">\2</span>', line)
+        parts = re.split(r"(<[^>]+>)", line)
+        parts = [p if p.startswith("<") else re.sub(r"(^|\s)(--?[A-Za-z][\w-]*)", r'\1<span class="flag">\2</span>', p) for p in parts]
+        out.append("".join(parts))
+    return "\n".join(out)
+
+
+def highlight_code(body):
+    """Wrap <pre><code class="language-x"> blocks with a header bar and Pygments highlighting.
+    Falls back to plain (escaped) code if Pygments isn't installed."""
+    try:
+        from pygments import highlight
+        from pygments.formatters import HtmlFormatter
+        from pygments.lexers import get_lexer_by_name
+    except ImportError:
+        highlight = None
+
+    def repl(m):
+        lang, code = m.group(1) or "text", m.group(2)
+        if highlight:
+            src = html.unescape(code)
+            code = highlight(src, get_lexer_by_name(LEXERS.get(lang, "text")), HtmlFormatter(nowrap=True)).rstrip("\n")
+            if lang in ("bash", "notebook"):
+                code = shell_accents(code)
+        label = LANG_LABELS.get(lang, lang.title())
+        return (f'<div class="code"><div class="code-bar"><span>{label}</span>'
+                f'<button type="button" class="copy" aria-label="Copy code">Copy</button></div>'
+                f'<pre><code>{code}</code></pre></div>')
+
+    return re.sub(r'<pre><code(?: class="language-([\w-]+)")?>(.*?)</code></pre>', repl, body, flags=re.S)
+
+
 def html_to_text(body):
     """Rough HTML -> Markdown-ish plain text, for llms-full.txt."""
     t = re.sub(r"<(script|style|svg|button)\b.*?</\1>", "", body, flags=re.S | re.I)
     t = re.sub(r'<p class="(?:no-print|print-only)".*?</p>', "", t, flags=re.S)
     t = re.sub(r"<img[^>]*>|<figure>|</figure>", "", t)
     t = re.sub(r"<figcaption>(.*?)</figcaption>", r"\n(Figure: \1)\n", t, flags=re.S)
-    t = re.sub(r"<pre><code>(.*?)</code></pre>", lambda m: "\n```\n" + m.group(1) + "\n```\n", t, flags=re.S)
+    t = re.sub(r'<pre><code(?: class="language-([\w-]+)")?>(.*?)</code></pre>',
+               lambda m: "\n```" + LEXERS.get(m.group(1) or "", "") + "\n" + m.group(2) + "\n```\n", t, flags=re.S)
     for n in range(1, 5):
         t = re.sub(rf"<h{n}[^>]*>(.*?)</h{n}>", lambda m, n=n: "\n\n" + "#" * (n + 1) + " " + m.group(1) + "\n", t, flags=re.S)
     t = re.sub(r'<a [^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', r"[\2](\1)", t, flags=re.S)
@@ -130,7 +172,7 @@ def build():
   <p class="meta"><time datetime="{meta["date"]}">{fmt_date(meta["date"])}</time>{authors}</p>
 </header>
 <article class="article">
-{body}
+{highlight_code(body)}
 </article>"""
         write(meta["path"], render(meta, page, meta["path"]))
     posts.sort(key=lambda p: p[0]["date"], reverse=True)

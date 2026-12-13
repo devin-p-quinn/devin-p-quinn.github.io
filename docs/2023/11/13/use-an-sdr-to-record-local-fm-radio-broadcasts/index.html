@@ -61,66 +61,65 @@
 
 <p>First you need to install the dependencies.</p>
 
-<pre><code>sudo apt-get install libusb-1.0-0-dev
-sudo apt-get install sox</code></pre>
+<div class="code"><div class="code-bar"><span>Shell</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div><pre><code><span class="cmd">sudo apt-get</span> install libusb-1.0-0-dev
+<span class="cmd">sudo apt-get</span> install sox</code></pre></div>
 
 <p>On as Raspberry Pi you may need to install these additional dependencies.</p>
 
-<pre><code>sudo apt-get install cmake
-sudo apt-get install autotools-dev
-sudo apt-get install automake</code></pre>
+<div class="code"><div class="code-bar"><span>Shell</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div><pre><code><span class="cmd">sudo apt-get</span> install cmake
+<span class="cmd">sudo apt-get</span> install autotools-dev
+<span class="cmd">sudo apt-get</span> install automake</code></pre></div>
 
 <p>Then you will need to download code from GitHub and install it. This code is rtl-sdr software that will allow your SDR to work on your Linux machine.</p>
 
-<pre><code>git clone git://git.osmocom.org/rtl-sdr.git
-cd rtl-sdr
-mkdir build
-cd build
-cmake ../ -DINSTALL_UDEV_RULES=ON
-make
-sudo make install
-sudo cp ../rtl-sdr.rules /etc/udev/rules.d/
-sudo ldconfig</code></pre>
+<div class="code"><div class="code-bar"><span>Shell</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div><pre><code><span class="cmd">git</span> clone git://git.osmocom.org/rtl-sdr.git
+<span class="nb">cd</span> rtl-sdr
+<span class="cmd">mkdir</span> build
+<span class="nb">cd</span> build
+<span class="cmd">cmake</span> ../ <span class="flag">-DINSTALL_UDEV_RULES</span><span class="o">=</span>ON
+<span class="cmd">make</span>
+<span class="cmd">sudo make</span> install
+<span class="cmd">sudo cp</span> ../rtl-sdr.rules /etc/udev/rules.d/
+<span class="cmd">sudo ldconfig</span></code></pre></div>
 
 <p>You also need to edit the RTL blacklist with the following command. Nano is a text editor (feel free to use the editor of your choice) open the file with this command.</p>
 
-<pre><code>sudo nano /etc/modprobe.d/blacklist-rtl.conf</code></pre>
+<div class="code"><div class="code-bar"><span>Shell</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div><pre><code><span class="cmd">sudo nano</span> /etc/modprobe.d/blacklist-rtl.conf</code></pre></div>
 
 <p>Paste the following lines into the blacklist-rt.conf file.</p>
 
-<pre><code>blacklist dvb_usb_rtl28xxu
-blacklist rtl2832
-blacklist rtl2830 </code></pre>
+<div class="code"><div class="code-bar"><span>Config</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div><pre><code><span class="na">blacklist dvb_usb_rtl28xxu</span>
+<span class="na">blacklist rtl2832</span>
+<span class="na">blacklist rtl2830 </span></code></pre></div>
 
 <p>Save the file by pressing ctrl+o and exit by pressing ctrl+x.</p>
 
 <p>Now reboot your system so that the changes can take effect. (Leave your SDR plugged in).</p>
 
-<pre><code>reboot</code></pre>
+<div class="code"><div class="code-bar"><span>Shell</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div><pre><code><span class="cmd">reboot</span></code></pre></div>
 
 <p>After the system reboots, open your terminal again and enter the following commands to install more dependencies. First you will need to install<a href="https://github.com/jgaeddert/liquid-dsp" target="_blank" rel="noopener" title=""> liquid-dsp</a> which is required by <a href="https://github.com/windytan/stereodemux" target="_blank" rel="noopener" title="">stereodemux</a>. Stereodemux is required to record the FM broadcast in stereo. Install liquid-dsp with the following commands.</p>
 
-<pre><code>git clone https://github.com/jgaeddert/liquid-dsp.git
-cd liquid-dsp
-./bootstrap.sh
-./configure
-make
-sudo make install
-sudo ldconfig
-cd</code></pre>
+<div class="code"><div class="code-bar"><span>Shell</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div><pre><code><span class="cmd">git</span> clone https://github.com/jgaeddert/liquid-dsp.git
+<span class="nb">cd</span> liquid-dsp
+<span class="cmd">./bootstrap.sh</span>
+<span class="cmd">./configure</span>
+<span class="cmd">make</span>
+<span class="cmd">sudo make</span> install
+<span class="cmd">sudo ldconfig</span>
+<span class="nb">cd</span></code></pre></div>
 
 <p>The last cd command returns you to your main directory. Next install stereodemux with the following commands.</p>
 
-<pre><code>git clone https://github.com/windytan/stereodemux
-cd stereodemux
-make</code></pre>
+<div class="code"><div class="code-bar"><span>Shell</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div><pre><code><span class="cmd">git</span> clone https://github.com/windytan/stereodemux
+<span class="nb">cd</span> stereodemux
+<span class="cmd">make</span></code></pre></div>
 
 <p>Now you are ready to record local broadcasts. Execute the following command while still in the stereodemux folder as the executable ./demux file is located there. I use -f 102.5M because that is a local FM country radio station. Replace 102.5 with your target FM frequency. The file out.wav is the audio output file. This command will run and record the broadcast until you manually terminate it with the command ctrl+c. </p>
 
-<pre><code>rtl_fm -M fm -l 0 -A std -p 0 -s 192k -g 40 -F 9 -f 102.5M | \
-./demux -r 192k -R 44.1k | \
-sox -t .s16 -r 44.1k -c 2 - -C -4.2 out.wav
-</code></pre>
+<div class="code"><div class="code-bar"><span>Shell</span><button type="button" class="copy" aria-label="Copy code">Copy</button></div><pre><code><span class="cmd">rtl_fm</span> <span class="flag">-M</span> fm <span class="flag">-l</span> <span class="m">0</span> <span class="flag">-A</span> std <span class="flag">-p</span> <span class="m">0</span> <span class="flag">-s</span> 192k <span class="flag">-g</span> <span class="m">40</span> <span class="flag">-F</span> <span class="m">9</span> <span class="flag">-f</span> <span class="m">102</span>.5M <span class="p">|</span> <span class="se">\</span>
+<span class="cmd">./demux</span> <span class="flag">-r</span> 192k <span class="flag">-R</span> <span class="m">44</span>.1k <span class="p">|</span> <span class="se">\</span>
+<span class="cmd">sox</span> <span class="flag">-t</span> .s16 <span class="flag">-r</span> <span class="m">44</span>.1k <span class="flag">-c</span> <span class="m">2</span> - <span class="flag">-C</span> -4.2 out.wav</code></pre></div>
 
 <p>Now that you have an audio file of the broadcast you can transcribe it into text and even translate it using Open-AI whisper. That technique is described in this <a href="/2023/11/10/use-openai-whisper-to-transcribe-disinformation-videos-for-text-analysis/" title="">article</a>. Happy hunting!</p>
 
@@ -141,6 +140,14 @@ sox -t .s16 -r 44.1k -c 2 - -C -4.2 out.wav
     var next = dark ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+  document.querySelectorAll('.code .copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.closest('.code').querySelector('code').innerText;
+      var done = function () { btn.textContent = 'Copied'; btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+    });
   });
 </script>
 </body>

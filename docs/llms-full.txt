@@ -473,14 +473,14 @@ With your SDR plugged into your Linux machine (or raspberry Pi) open a terminal 
 
 First you need to install the dependencies.
 
-```
+```bash
 sudo apt-get install libusb-1.0-0-dev
 sudo apt-get install sox
 ```
 
 On as Raspberry Pi you may need to install these additional dependencies.
 
-```
+```bash
 sudo apt-get install cmake
 sudo apt-get install autotools-dev
 sudo apt-get install automake
@@ -488,7 +488,7 @@ sudo apt-get install automake
 
 Then you will need to download code from GitHub and install it. This code is rtl-sdr software that will allow your SDR to work on your Linux machine.
 
-```
+```bash
 git clone git://git.osmocom.org/rtl-sdr.git
 cd rtl-sdr
 mkdir build
@@ -502,13 +502,13 @@ sudo ldconfig
 
 You also need to edit the RTL blacklist with the following command. Nano is a text editor (feel free to use the editor of your choice) open the file with this command.
 
-```
+```bash
 sudo nano /etc/modprobe.d/blacklist-rtl.conf
 ```
 
 Paste the following lines into the blacklist-rt.conf file.
 
-```
+```ini
 blacklist dvb_usb_rtl28xxu
 blacklist rtl2832
 blacklist rtl2830
@@ -518,13 +518,13 @@ Save the file by pressing ctrl+o and exit by pressing ctrl+x.
 
 Now reboot your system so that the changes can take effect. (Leave your SDR plugged in).
 
-```
+```bash
 reboot
 ```
 
 After the system reboots, open your terminal again and enter the following commands to install more dependencies. First you will need to install[ liquid-dsp](https://github.com/jgaeddert/liquid-dsp) which is required by [stereodemux](https://github.com/windytan/stereodemux). Stereodemux is required to record the FM broadcast in stereo. Install liquid-dsp with the following commands.
 
-```
+```bash
 git clone https://github.com/jgaeddert/liquid-dsp.git
 cd liquid-dsp
 ./bootstrap.sh
@@ -537,7 +537,7 @@ cd
 
 The last cd command returns you to your main directory. Next install stereodemux with the following commands.
 
-```
+```bash
 git clone https://github.com/windytan/stereodemux
 cd stereodemux
 make
@@ -545,7 +545,7 @@ make
 
 Now you are ready to record local broadcasts. Execute the following command while still in the stereodemux folder as the executable ./demux file is located there. I use -f 102.5M because that is a local FM country radio station. Replace 102.5 with your target FM frequency. The file out.wav is the audio output file. This command will run and record the broadcast until you manually terminate it with the command ctrl+c.
 
-```
+```bash
 rtl_fm -M fm -l 0 -A std -p 0 -s 192k -g 40 -F 9 -f 102.5M | \
 ./demux -r 192k -R 44.1k | \
 sox -t .s16 -r 44.1k -c 2 - -C -4.2 out.wav
@@ -573,13 +573,13 @@ The first step in transcribing a video for text analysis is to download the vide
 
 First we need to install yt-dlp so open a terminal on you linux research machine and type the following command. (You can also run all the linux commands in google colab, just add an ! in front of the command).
 
-```
+```bash
 pip install yt-dlp
 ```
 
 After the installation is complete you should be able to use the tool. Copy the url of the video you want to download and download it using the following command, replace the <url> tag with your url.
 
-```
+```bash
 yt-dlp <url> -o file_name.mp4
 ```
 
@@ -591,13 +591,13 @@ Next we need to convert the video file to an audio file. We can do this with the
 
 Install ffmpeg in linux with the following command.
 
-```
+```bash
 pip install ffmpeg
 ```
 
 Convert your video file to an audio file with the following command.
 
-```
+```bash
 ffmpeg -i file_name.mp4 file_name.mp3
 ```
 
@@ -611,13 +611,13 @@ Then upload your audio file to google colab for use.
 
 Next you will need to install openai-whisper in colab (or on your linux machine, exclude the !) with the following command.
 
-```
+```bash
 !pip install -U openai-whisper
 ```
 
 Next you will import whisper, load a model, and transcribe your audio file. We will use the ‘medium’ model as it is a happy medium (lol) between efficiency and performance. You can read more about the models on the openai-whisper [GitHub page](https://github.com/openai/whisper).
 
-```
+```python
 import whisper
 
 model = whisper.load_model("medium")
@@ -626,7 +626,7 @@ result = model.transcribe("file_name.mp3")
 
 Even on a GPU this may take some time to finish. Once complete you can save the audio transcription to a txt file with the following lines of code. (Don’t forget to download the file from colab to save it).
 
-```
+```python
 tf = open("file_name.txt", "w")
 tf.write(result['text'])
 tf.close()
@@ -634,7 +634,7 @@ tf.close()
 
 Whisper can also be run as a command line tool and has a translate function which can translate the audio as it transcribes it. Here is an example of a translation I did on a Putin speech I downloaded from [here.](https://www.youtube.com/watch?v=M1Iq-i5vtgw) Specify the language with the language tag and the translate tag will translate it to English. If you exclude the language tag it will just transcribe the audio into the specified language. I also specify the model as large which will produce better results but is computationally more intensive. (Remove the ! if you are running this command in a Linux terminal). This command will produce several files, the txt file is the translated transcript. Whisper supports a number of languages, read the [docs](https://github.com/openai/whisper) to find out more.
 
-```
+```bash
 !whisper putin.mp3 --language Russian --task translate --model large
 ```
 
@@ -665,13 +665,13 @@ I will now demonstrate how KeyBERT can be used to identify key themes and messag
 
 Google colab runs instances of Jupyter notebooks that are preloaded with important data science tools but we will need to install KeyBERT with the following command in order to use it:
 
-```
+```bash
 !pip install keybert
 ```
 
 We will also need to import the matplot libraries in order to do some data visualization:
 
-```
+```python
 import matplotlib.pyplot as plt
 import numpy as np
 import itertools
@@ -683,7 +683,7 @@ Upload your txt file to your colab notebook clicking on the file section on the 
 
 Next we will read our file into the notebook as a string.
 
-```
+```python
 # Read Moby Dick in as a single doc
 with open("mobydick.txt", "r") as file:
 doc = file.read()
@@ -691,14 +691,14 @@ doc = file.read()
 
 We want to clean the text up some by removing unnecessary white-space and making all the words lowercase for better processing.
 
-```
+```python
 doc = doc.strip()
 doc = doc.lower()
 ```
 
 No we can use keyBERT to download the LLM that we want to use. For identifying the key themes we will stick to the default model of keyBERT which is ‘all-MiniLM-L6-v2’.
 
-```
+```python
 from keybert import KeyBERT
 # Use the keyBERT default model
 kw_model = KeyBERT()
@@ -706,7 +706,7 @@ kw_model = KeyBERT()
 
 Now we can extract the key themes from Moby Dick using the following code snippet. In the arguments I indicate an ngram length of 1-3 which represents the 1 to 3 word length of an ideal key theme. We also compare these short phrases to the entire text document. This is because we are looking for overarching themes so we want to compare the 1 to 3 word phrases to the entire book of Moby Dick to determine lexical similarity. We also change the top_n from the default 5 to 10 so that we get more output.
 
-```
+```python
 doc_embeddings, word_embeddings = kw_model.extract_embeddings(doc, keyphrase_ngram_range=(1,3))
 keythemes = kw_model.extract_keywords(doc, doc_embeddings=doc_embeddings, word_embeddings=word_embeddings, keyphrase_ngram_range=(1,3), top_n=10)
 ```
@@ -719,7 +719,7 @@ Without knowing anything about Moby Dick we can see from this output that it is 
 
 Next we want to analyze the text for key messages. To do this we first need to convert our single large string into a list of sentences. We do this with the following code snippet.
 
-```
+```python
 sentences = doc.split(".")
 ```
 
@@ -727,13 +727,13 @@ This list of sentences will allow KeyBERT to analyze the phrases by comparing th
 
 We also want to update our LLM from the default to phrase-bert which is a model that is fine-tuned to analyze smaller phrases that you can read more about [here.](https://huggingface.co/whaleloops/phrase-bert)
 
-```
+```python
 kw_model = KeyBERT('whaleloops/phrase-bert')
 ```
 
 Now we can analyze the text for key messages. For this we want to change our ngram range to 3 to 7 and we want to leave stop words in the text by setting them to None. KeyBERT removes the stop words by default but we want to detect complete phrases so that we can conduct frequency analysis.
 
-```
+```python
 doc_embeddings, word_embeddings = kw_model.extract_embeddings(sentences, keyphrase_ngram_range=(3,7), stop_words=None)
 keymessages = kw_model.extract_keywords(sentences, doc_embeddings=doc_embeddings, word_embeddings=word_embeddings,keyphrase_ngram_range=(3,7), stop_words=None)
 ```
@@ -742,7 +742,7 @@ This step can take sometime. When I ran it on a V100 GPU in colab it took 4 minu
 
 Because key messages tend to be repeated over and over we will want to combine our KeyBERT detection with frequency analysis in order to identify which phrases are truly the key messages within the corpus. This code snippet conducts frequency analysis. Storing values in a python dictionary will ensure that repeats are not duplicated.
 
-```
+```python
 # Evaluate number of occurences of key messages in Moby Dick text
 key_val = {}
 
@@ -753,7 +753,7 @@ key_val[item[0]] = doc.count(item[0])
 
 After storing key phrases and the number of their occurrences in a dictionary we can sort the values to see which ones occur most frequently.
 
-```
+```python
 keys = list(key_val.keys())
 values = list(key_val.values())
 sorted_value_index = np.argsort(values)
@@ -763,13 +763,13 @@ sorted_dict = {keys[i]: values[i] for i in sorted_value_index}
 
 Use the following code to truncate this sorted dictionary to create a cleaner plot. 20 items should be relevant enough for this data set. Experiment with that value for other datasets.
 
-```
+```python
 short_sort = dict(itertools.islice(sorted_dict.items(), 20))
 ```
 
 Now we can visualize this information with matplot.
 
-```
+```python
 phrases = list(short_sort.keys())
 occurences = list(short_sort.values())
 
