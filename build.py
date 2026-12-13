@@ -12,6 +12,9 @@ import datetime, html, json, re, shutil, sys
 from pathlib import Path
 
 SITE_URL = "https://www.devin-quinn.com"
+# Google Analytics 4 measurement ID. Loaded only after the visitor accepts the cookie banner.
+# Set to "" to remove analytics and the banner entirely.
+GA_ID = "G-1LXT43RX9Y"
 ROOT = Path(__file__).parent
 SRC, STATIC, OUT = ROOT / "src", ROOT / "static", ROOT / "docs"
 
@@ -41,6 +44,10 @@ def nav_html(current):
     return "\n      ".join(items)
 
 
+def analytics_html():
+    return (SRC / "analytics.html").read_text().replace("{{ga_id}}", GA_ID)
+
+
 def render(meta, body, current):
     title = meta["title"]
     page_title = "Devin Quinn" if current == "/" else f"{title} · Devin Quinn"
@@ -57,6 +64,7 @@ def render(meta, body, current):
         "nav": nav_html(current),
         "year": str(datetime.date.today().year),
         "content": body,
+        "analytics": analytics_html() if GA_ID else "",
     }.items():
         out = out.replace("{{" + k + "}}", v)
     return out

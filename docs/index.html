@@ -108,6 +108,7 @@
   <div class="wrap">
     <span>&copy; 2026 Devin Quinn</span>
     <span>Views expressed are my own and do not represent the U.S. Army or Department of Defense.</span>
+    <span><a href="/privacy/">Privacy</a> &middot; <a href="#" class="cookie-settings" hidden>Cookie settings</a></span>
   </div>
 </footer>
 <script>
@@ -128,5 +129,51 @@
     });
   });
 </script>
+<div class="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p>This site uses Google Analytics cookies to understand how visitors find and use it. <a href="/privacy/">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="consent-decline">Decline</button>
+    <button type="button" class="consent-accept">Accept</button>
+  </div>
+</div>
+<script>
+(function () {
+  var GA_ID = 'G-1LXT43RX9Y', KEY = 'analytics-consent';
+  var banner = document.querySelector('.consent');
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function loadGA() {
+    if (window.__gaLoaded) return; window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  }
+  function clearGACookies() {
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (/^_ga/.test(name)) {
+        ['', '.devin-quinn.com', '.www.devin-quinn.com'].forEach(function (d) {
+          document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+  }
+  var choice = get();
+  if (choice === 'granted') loadGA();
+  else if (choice !== 'denied') banner.hidden = false;
+
+  banner.querySelector('.consent-accept').addEventListener('click', function () { set('granted'); banner.hidden = true; loadGA(); });
+  banner.querySelector('.consent-decline').addEventListener('click', function () { set('denied'); banner.hidden = true; clearGACookies(); });
+  document.querySelectorAll('.cookie-settings').forEach(function (a) {
+    a.hidden = false;
+    a.addEventListener('click', function (e) { e.preventDefault(); banner.hidden = false; banner.querySelector('.consent-accept').focus(); });
+  });
+})();
+</script>
+
 </body>
 </html>
